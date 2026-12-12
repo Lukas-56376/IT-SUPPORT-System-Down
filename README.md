@@ -1,3 +1,9 @@
-IT SUPPORT Project thing
+# IT SUPPORT : SYSTEM-DOWN!
+Dieses Game ist ein Project von HTL Rennweg Schülern!
 
-Test
+
+
+
+Credits:
+Lukas
+Antonio

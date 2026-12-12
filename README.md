@@ -118,4 +118,4 @@ Infos zu Aufbau, Erweiterung und Tests stehen in der [Entwickler-Dokumentation](
 - Lukas
 - Antonio Jakovljevic
 
-Pixel-Art, Sounds und Musik wurden für das Spiel selbst erzeugt. Schriftarten: Pixelify Sans und VT323 (SIL Open Font License).
+Pixel-Art, Sounds und Musik wurden für das Spiel selbst erzeugt. Schrift: Comic Sans MS, falls installiert, sonst Comic Neue; VT323 für die Pixel-Anzeigen (beide SIL Open Font License).

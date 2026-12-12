@@ -25,13 +25,15 @@ const STATUS_COLORS := {"OPEN": Color("3ea6ff"), "IN PROGRESS": Color("a77aff"),
 static var _theme: Theme
 static var font_main: Font
 static var font_mono: Font
+static var font_bold: Font
 
 
 static func get_theme() -> Theme:
 	if _theme:
 		return _theme
-	font_main = load("res://assets/fonts/PixelifySans-Variable.ttf")
-	font_mono = load("res://assets/fonts/VT323-Regular.ttf")
+	font_main = _comic_font(false)
+	font_bold = _comic_font(true)
+	font_mono = _mono_font()
 	var t := Theme.new()
 	t.default_font = font_main
 	t.default_font_size = 18
@@ -102,6 +104,7 @@ static func get_theme() -> Theme:
 	t.set_color("default_color", "RichTextLabel", TEXT)
 	t.set_font("normal_font", "RichTextLabel", font_main)
 	t.set_font("mono_font", "RichTextLabel", font_mono)
+	t.set_font("bold_font", "RichTextLabel", font_bold)
 	t.set_stylebox("normal", "RichTextLabel", StyleBoxEmpty.new())
 	t.set_color("font_color", "CheckBox", TEXT)
 	t.set_color("font_color", "CheckButton", TEXT)
@@ -138,3 +141,29 @@ static func severity_color(sev: String) -> Color:
 		"HIGH", "ERROR": return Color("ff8a3a")
 		"CRITICAL", "CRIT": return CRIT
 	return TEXT
+
+
+## Comic Sans MS when the system has it (Windows), otherwise the bundled,
+## look-alike Comic Neue (SIL OFL) so the game reads the same everywhere.
+static func _comic_font(bold: bool) -> Font:
+	var weight := 700 if bold else 400
+	var path := OS.get_system_font_path("Comic Sans MS", weight)
+	if path != "" and FileAccess.file_exists(path):
+		var f := FontFile.new()
+		if f.load_dynamic_font(path) == Error.OK:
+			f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+			f.fallbacks = [_bundled_comic(bold)]
+			return f
+	return _bundled_comic(bold)
+
+
+static func _bundled_comic(bold: bool) -> Font:
+	return load("res://assets/fonts/ComicNeue-Bold.ttf" if bold else "res://assets/fonts/ComicNeue-Regular.ttf")
+
+
+## Readable monospace system font for the terminal (Consolas on Windows).
+static func _mono_font() -> Font:
+	var f := SystemFont.new()
+	f.font_names = PackedStringArray(["Consolas", "Cascadia Mono", "Menlo", "DejaVu Sans Mono", "Liberation Mono", "Courier New", "monospace"])
+	f.fallbacks = [_bundled_comic(false)]
+	return f

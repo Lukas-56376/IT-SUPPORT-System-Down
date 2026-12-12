@@ -55,7 +55,7 @@ python3 tools/build_tickets.py
 python3 tools/build_kb.py
 ```
 
-Die Schriftarten Pixelify Sans und VT323 stehen unter der SIL Open Font License (siehe `assets/fonts/`).
+UI-Schrift ist Comic Sans MS, wenn sie auf dem System installiert ist (`OS.get_system_font_path`), sonst die mitgelieferte Comic Neue. Das Terminal nutzt eine System-Monospace-Schrift (z. B. Consolas). Comic Neue und VT323 (Wanddisplay) stehen unter der SIL Open Font License (siehe `assets/fonts/`).
 
 ## Tests
 

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://6n32vknlr78b"
-path="res://.godot/imported/PixelifySans-Variable.ttf-96dd0ac6b825cd5fd8f5a02f44e7ef61.fontdata"
+uid="uid://bgm7krdossl7a"
+path="res://.godot/imported/ComicNeue-Bold.ttf-af8ff781fdbc1d8383a23353a1bad950.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/PixelifySans-Variable.ttf"
-dest_files=["res://.godot/imported/PixelifySans-Variable.ttf-96dd0ac6b825cd5fd8f5a02f44e7ef61.fontdata"]
+source_file="res://assets/fonts/ComicNeue-Bold.ttf"
+dest_files=["res://.godot/imported/ComicNeue-Bold.ttf-af8ff781fdbc1d8383a23353a1bad950.fontdata"]
 
 [params]
 

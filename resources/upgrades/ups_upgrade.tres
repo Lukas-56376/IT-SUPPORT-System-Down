@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "ups_upgrade"
+display_name = "USV-Erweiterung"
+description = "Server überstehen Stromausfälle ohne Absturz."
+price = 1500
+min_level = 2
+category = "infrastructure"

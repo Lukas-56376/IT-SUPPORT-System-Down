@@ -1,0 +1,58 @@
+; Engine configuration file.
+; IT SUPPORT: SYSTEM DOWN - Godot 4.3+
+
+config_version=5
+
+[application]
+
+config/name="IT SUPPORT: SYSTEM DOWN"
+config/description="IT Helpdesk & Cybersecurity Simulation"
+config/version="1.0.0"
+run/main_scene="res://scenes/main/main_menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://assets/icons/app_ticketdesk.png"
+
+[autoload]
+
+SettingsManager="*res://scripts/systems/settings_manager.gd"
+AudioManager="*res://scripts/systems/audio_manager.gd"
+GameManager="*res://scripts/systems/game_manager.gd"
+TimeManager="*res://scripts/systems/time_manager.gd"
+ProgressionManager="*res://scripts/systems/progression_manager.gd"
+DirectoryManager="*res://scripts/systems/directory_manager.gd"
+EmployeeManager="*res://scripts/systems/employee_manager.gd"
+AssetManager="*res://scripts/systems/asset_manager.gd"
+NetworkManager="*res://scripts/systems/network_manager.gd"
+ServerManager="*res://scripts/systems/server_manager.gd"
+BackupManager="*res://scripts/systems/backup_manager.gd"
+SecurityManager="*res://scripts/systems/security_manager.gd"
+MailManager="*res://scripts/systems/mail_manager.gd"
+InventoryManager="*res://scripts/systems/inventory_manager.gd"
+TicketManager="*res://scripts/systems/ticket_manager.gd"
+EventManager="*res://scripts/systems/event_manager.gd"
+SaveManager="*res://scripts/systems/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true
+environment/defaults/default_clear_color=Color(0.07, 0.08, 0.1, 1)

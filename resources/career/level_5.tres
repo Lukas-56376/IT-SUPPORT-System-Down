@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CareerLevel" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/career_level.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+level = 5
+title = "Senior Security Engineer"
+xp_required = 2100
+salary = 320
+unlock_apps = PackedStringArray()
+unlock_text = "Neu: Fortgeschrittene Sicherheits-Upgrades (EDR, SIEM) im Beschaffungsportal."

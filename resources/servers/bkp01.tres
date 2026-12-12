@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "BKP01"
+display_name = "Backup Server"
+role = "Datensicherung"
+description = "Nächtliche Sicherung aller Server."
+ip = "10.0.10.90"
+os = "Linux (Debian 12)"
+cpu_cores = 8
+ram_gb = 32
+disk_gb = 8000
+base_cpu = 10.0
+base_ram = 30.0
+base_disk_used = 5200.0
+services = PackedStringArray("Backup-Engine", "Bandlaufwerk")
+depends_on = PackedStringArray()
+room = "backup"
+criticality = 2

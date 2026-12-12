@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "DB01"
+display_name = "Database Server"
+role = "SQL-Datenbanken"
+description = "Datenbanken für ERP und Intranet."
+ip = "10.0.10.30"
+os = "Windows Server 2022"
+cpu_cores = 16
+ram_gb = 128
+disk_gb = 1500
+base_cpu = 30.0
+base_ram = 60.0
+base_disk_used = 700.0
+services = PackedStringArray("SQL Server", "SQL Agent")
+depends_on = PackedStringArray()
+room = "server"
+criticality = 3

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "junior_admin"
+display_name = "Junior-Admin einstellen"
+description = "Ein zusätzlicher Kollege übernimmt eskalierte Tickets."
+price = 3000
+min_level = 6
+category = "team"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "APP01"
+display_name = "Application Server"
+role = "ERP-System"
+description = "ERP für Buchhaltung, Vertrieb und Lager."
+ip = "10.0.10.60"
+os = "Windows Server 2019"
+cpu_cores = 8
+ram_gb = 64
+disk_gb = 500
+base_cpu = 25.0
+base_ram = 55.0
+base_disk_used = 210.0
+services = PackedStringArray("ERP-Dienst", "Lizenzdienst")
+depends_on = PackedStringArray("DB01", "DC01")
+room = "server"
+criticality = 3

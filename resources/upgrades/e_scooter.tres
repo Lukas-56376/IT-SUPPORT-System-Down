@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "e_scooter"
+display_name = "E-Scooter für die Flure"
+description = "Du bewegst dich 40 % schneller durch das Gebäude."
+price = 250
+min_level = 1
+category = "workplace"

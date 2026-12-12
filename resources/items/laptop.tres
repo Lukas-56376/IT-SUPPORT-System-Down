@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/item_laptop.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+id = "laptop"
+display_name = "Laptop (Ersatzgerät)"
+description = "Vorkonfiguriertes Ersatz-Notebook."
+category = "hardware"
+price = 900
+stack_max = 1
+disposal = "shredder"
+icon = ExtResource("2_i")

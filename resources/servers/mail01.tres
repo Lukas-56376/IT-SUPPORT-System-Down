@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "MAIL01"
+display_name = "Mail Server"
+role = "E-Mail"
+description = "Interne und externe E-Mail-Zustellung."
+ip = "10.0.10.40"
+os = "Linux (Debian 12)"
+cpu_cores = 8
+ram_gb = 32
+disk_gb = 1000
+base_cpu = 20.0
+base_ram = 40.0
+base_disk_used = 520.0
+services = PackedStringArray("SMTP", "IMAP", "Spamfilter")
+depends_on = PackedStringArray("DC01")
+room = "server"
+criticality = 3

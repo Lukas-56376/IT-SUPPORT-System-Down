@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "PRT01"
+display_name = "Print Server"
+role = "Druckdienste"
+description = "Druckwarteschlangen aller Abteilungsdrucker."
+ip = "10.0.10.80"
+os = "Windows Server 2019"
+cpu_cores = 2
+ram_gb = 8
+disk_gb = 120
+base_cpu = 8.0
+base_ram = 30.0
+base_disk_used = 45.0
+services = PackedStringArray("Druckwarteschlange")
+depends_on = PackedStringArray("DC01")
+room = "server"
+criticality = 1

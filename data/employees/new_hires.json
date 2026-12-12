@@ -1,0 +1,8 @@
+[
+ {"name": "Moritz Kaya", "first": "Moritz", "age": 25, "position": "Junior Buchhalter", "department": "accounting", "username": "m.kaya", "it_skill": 3, "traits": ["neu"]},
+ {"name": "Clara Weiß", "first": "Clara", "age": 29, "position": "Content-Managerin", "department": "marketing", "username": "c.weiss", "it_skill": 3, "traits": ["neu"]},
+ {"name": "Jan Petersen", "first": "Jan", "age": 31, "position": "Vertriebsmitarbeiter", "department": "sales", "username": "j.petersen", "it_skill": 2, "traits": ["neu"]},
+ {"name": "Fatima Haddad", "first": "Fatima", "age": 27, "position": "DevOps-Engineerin", "department": "development", "username": "f.haddad", "it_skill": 5, "traits": ["neu", "technikaffin"]},
+ {"name": "Oliver Krämer", "first": "Oliver", "age": 34, "position": "Controller", "department": "accounting", "username": "o.kraemer", "it_skill": 3, "traits": ["neu"]},
+ {"name": "Sophie Lindner", "first": "Sophie", "age": 24, "position": "Vertriebsassistentin", "department": "sales", "username": "s.lindner", "it_skill": 3, "traits": ["neu"]}
+]

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "DC01"
+display_name = "Domain Controller"
+role = "Active Directory, DNS, DHCP"
+description = "Zentrale Benutzeranmeldung, Namensauflösung und IP-Vergabe."
+ip = "10.0.10.10"
+os = "Windows Server 2022"
+cpu_cores = 8
+ram_gb = 32
+disk_gb = 400
+base_cpu = 18.0
+base_ram = 45.0
+base_disk_used = 120.0
+services = PackedStringArray("AD DS", "DNS", "DHCP", "Kerberos")
+depends_on = PackedStringArray()
+room = "server"
+criticality = 3

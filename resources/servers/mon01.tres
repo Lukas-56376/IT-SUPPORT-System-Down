@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "MON01"
+display_name = "Monitoring Server"
+role = "Überwachung"
+description = "Sammelt Metriken und meldet Störungen automatisch."
+ip = "10.0.10.70"
+os = "Linux (Debian 12)"
+cpu_cores = 4
+ram_gb = 16
+disk_gb = 300
+base_cpu = 10.0
+base_ram = 35.0
+base_disk_used = 110.0
+services = PackedStringArray("Monitoring-Agent", "Alerting")
+depends_on = PackedStringArray()
+room = "server"
+criticality = 1

@@ -1,0 +1,10 @@
+{
+ "management": {"name": "Geschäftsführung", "room": "mgmt", "printer": "PR-HR", "switch": "SW-NORD", "groups": ["GG-Geschaeftsfuehrung", "FS-Public-R", "ERP-Users", "VPN-Users"], "share": "\\\\FS01\\Geschaeftsfuehrung"},
+ "accounting": {"name": "Buchhaltung", "room": "accounting", "printer": "PR-ACC", "switch": "SW-NORD", "groups": ["GG-Buchhaltung", "FS-Finance-RW", "FS-Public-R", "ERP-Users"], "share": "\\\\FS01\\Finanzen"},
+ "hr": {"name": "Personalabteilung", "room": "hr", "printer": "PR-HR", "switch": "SW-NORD", "groups": ["GG-Personal", "FS-HR-RW", "FS-Public-R"], "share": "\\\\FS01\\Personal"},
+ "marketing": {"name": "Marketing", "room": "marketing", "printer": "PR-MKT", "switch": "SW-NORD", "groups": ["GG-Marketing", "FS-Marketing-RW", "FS-Public-R"], "share": "\\\\FS01\\Marketing"},
+ "sales": {"name": "Vertrieb", "room": "sales", "printer": "PR-SAL", "switch": "SW-NORD", "groups": ["GG-Vertrieb", "FS-Sales-RW", "FS-Public-R", "ERP-Users", "VPN-Users"], "share": "\\\\FS01\\Vertrieb"},
+ "development": {"name": "Entwicklung", "room": "dev", "printer": "PR-DEV", "switch": "SW-MITTE", "groups": ["GG-Entwicklung", "FS-Dev-RW", "FS-Public-R", "VPN-Users"], "share": "\\\\FS01\\Entwicklung"},
+ "it": {"name": "IT-Abteilung", "room": "it", "printer": "PR-IT", "switch": "SW-MITTE", "groups": ["IT-Support", "FS-Public-R", "VPN-Users", "Remote-Desktop-Users"], "share": "\\\\FS01\\IT"},
+ "reception": {"name": "Empfang", "room": "reception", "printer": "PR-HR", "switch": "SW-SUED", "groups": ["GG-Empfang", "FS-Public-R"], "share": "\\\\FS01\\Public"}
+}

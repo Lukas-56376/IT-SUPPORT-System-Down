@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ServerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/server_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "FS01"
+display_name = "File Server"
+role = "Dateiablage"
+description = "Netzlaufwerke und Abteilungsfreigaben."
+ip = "10.0.10.20"
+os = "Windows Server 2022"
+cpu_cores = 8
+ram_gb = 32
+disk_gb = 2000
+base_cpu = 15.0
+base_ram = 35.0
+base_disk_used = 1450.0
+services = PackedStringArray("SMB", "DFS", "Schattenkopien")
+depends_on = PackedStringArray("DC01")
+room = "server"
+criticality = 3

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CareerLevel" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/career_level.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+level = 4
+title = "Security Analyst"
+xp_required = 1250
+salary = 260
+unlock_apps = PackedStringArray("security_center")
+unlock_text = "Neu: Security Center (Alerts, Incidents, Firewall, Logs, Patches) und Zutritt zum SOC."

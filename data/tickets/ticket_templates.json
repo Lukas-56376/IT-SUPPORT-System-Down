@@ -1,0 +1,4008 @@
+[
+ {
+  "id": "pw_expired",
+  "title": "Anmeldung nicht möglich - Kennwortmeldung",
+  "category": "Account",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 9,
+  "target": "employee_pc",
+  "descriptions": [
+   "Hallo IT, ich komme seit heute Morgen nicht mehr an meinen PC. Da steht irgendwas mit Kennwort. - {first}",
+   "Beim Anmelden kommt eine Meldung zum Passwort und ich komme nicht weiter. Bitte schnell helfen!"
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "ask_msg",
+    "label": "Genaue Fehlermeldung erfragen",
+    "mode": "interview",
+    "result": "\"Ihr Kennwort ist abgelaufen und muss geändert werden.\" - aber die Änderung schlägt immer fehl.",
+    "minutes": 1
+   },
+   {
+    "id": "login_test",
+    "label": "Anmeldung am PC testen",
+    "mode": "onsite",
+    "result": "{login_test}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "expired",
+    "label": "Passwort ist abgelaufen",
+    "correct": true
+   },
+   {
+    "id": "locked",
+    "label": "Konto ist gesperrt",
+    "correct": false
+   },
+   {
+    "id": "keyboard",
+    "label": "Tastatur defekt (falsche Zeichen)",
+    "correct": false
+   },
+   {
+    "id": "network",
+    "label": "Keine Netzwerkverbindung",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "reset",
+    "label": "Passwort im Active Directory zurücksetzen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_password_reset"
+    }
+   },
+   {
+    "id": "keyboard",
+    "label": "Tastatur austauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "keyboard",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "reinstall",
+    "label": "Windows komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 8,
+    "item": "",
+    "effect": "none",
+    "fail": "Neuinstallation war unnötig und hat das eigentliche Problem nicht gelöst. Der Nutzer hat einen halben Tag verloren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_passwords",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_expire"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "account_locked",
+  "title": "Konto gesperrt",
+  "category": "Account",
+  "priority": [
+   "HIGH",
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 9,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein Konto ist gesperrt, ich habe wohl zu oft das falsche Passwort eingegeben. Ich kann nicht arbeiten!",
+   "Hilfe, \"Das Konto wurde gesperrt\" - und in 20 Minuten habe ich einen Kundentermin."
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "ask",
+    "label": "Nachfragen, was passiert ist",
+    "mode": "interview",
+    "result": "\"Ich hatte nach dem Wochenende das alte Passwort im Kopf und mehrmals probiert.\"",
+    "minutes": 1
+   },
+   {
+    "id": "login_test",
+    "label": "Anmeldung am PC testen",
+    "mode": "onsite",
+    "result": "{login_test}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "locked",
+    "label": "Konto nach Fehlversuchen gesperrt",
+    "correct": true
+   },
+   {
+    "id": "expired",
+    "label": "Passwort abgelaufen",
+    "correct": false
+   },
+   {
+    "id": "disabled",
+    "label": "Konto deaktiviert",
+    "correct": false
+   },
+   {
+    "id": "dc",
+    "label": "Domänencontroller ausgefallen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "unlock",
+    "label": "Konto im Active Directory entsperren",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_unlocked"
+    }
+   },
+   {
+    "id": "restart",
+    "label": "PC neu starten lassen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "reinstall",
+    "label": "Windows komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 8,
+    "item": "",
+    "effect": "none",
+    "fail": "Neuinstallation war unnötig und hat das eigentliche Problem nicht gelöst. Der Nutzer hat einen halben Tag verloren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_passwords",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_lock"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "pw_forgotten",
+  "title": "Passwort vergessen",
+  "category": "Account",
+  "priority": [
+   "MEDIUM",
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 7,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich war drei Wochen im Urlaub und habe mein Passwort komplett vergessen...",
+   "Peinlich, aber ich weiß mein Passwort nicht mehr. Können Sie es zurücksetzen?"
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "verify",
+    "label": "Identität des Anrufers verifizieren",
+    "mode": "interview",
+    "result": "Mitarbeiter-ID und Vorgesetzter stimmen überein. Identität bestätigt.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "forgotten",
+    "label": "Benutzer hat das Passwort vergessen",
+    "correct": true
+   },
+   {
+    "id": "locked",
+    "label": "Konto gesperrt",
+    "correct": false
+   },
+   {
+    "id": "hacked",
+    "label": "Konto wurde gehackt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "reset",
+    "label": "Passwort im Active Directory zurücksetzen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_password_reset"
+    }
+   },
+   {
+    "id": "unlock_only",
+    "label": "Nur Konto entsperren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das Konto war gar nicht gesperrt - der Nutzer kennt sein Passwort trotzdem nicht.",
+    "returns": ""
+   },
+   {
+    "id": "mail_pw",
+    "label": "Passwort per unverschlüsselter Mail an privat schicken",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Sicherheitsverstoß! Passwörter nie per Mail - und das Passwort wurde dabei gar nicht geändert.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_passwords",
+  "xp": 40,
+  "money": 15,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "share_access",
+  "title": "Kein Zugriff auf Abteilungsordner",
+  "category": "Access Management",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 6,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich bekomme beim Öffnen von {share} \"Zugriff verweigert\". Gestern ging es noch!",
+   "Mein Abteilungslaufwerk sagt plötzlich, ich habe keine Berechtigung."
+  ],
+  "diagnostics": [
+   {
+    "id": "groups",
+    "label": "Gruppenmitgliedschaften prüfen (AD)",
+    "mode": "remote",
+    "result": "Mitglied in: {groups}",
+    "minutes": 1
+   },
+   {
+    "id": "acl",
+    "label": "Berechtigungen der Freigabe prüfen",
+    "mode": "remote",
+    "result": "{share}: Vollzugriff für Gruppe {group}. Benutzer ist nicht direkt berechtigt.",
+    "minutes": 2
+   },
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "group",
+    "label": "Benutzer fehlt in der Berechtigungsgruppe",
+    "correct": true
+   },
+   {
+    "id": "server",
+    "label": "File Server ausgefallen",
+    "correct": false
+   },
+   {
+    "id": "network",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   },
+   {
+    "id": "pw",
+    "label": "Passwort abgelaufen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "addgroup",
+    "label": "Benutzer der Gruppe {group} hinzufügen (AD)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_in_group"
+    }
+   },
+   {
+    "id": "admin",
+    "label": "Benutzer zu Domain Admins hinzufügen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Auf keinen Fall! Das verletzt Least Privilege massiv. Maßnahme zurückgenommen.",
+    "returns": ""
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "cable",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_permissions",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_remove_group"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "account_disabled",
+  "title": "Konto nach Rückkehr deaktiviert",
+  "category": "Account",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich bin aus der Elternzeit zurück und mein Konto ist \"deaktiviert\". HR sagt, ich soll mich bei euch melden.",
+   "Nach meinem Sabbatical kann ich mich nicht anmelden: Konto deaktiviert."
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "login_test",
+    "label": "Anmeldung am PC testen",
+    "mode": "onsite",
+    "result": "{login_test}",
+    "minutes": 1
+   },
+   {
+    "id": "hr",
+    "label": "Bei HR nachfragen",
+    "mode": "interview",
+    "result": "HR bestätigt: Mitarbeiter ist seit heute wieder aktiv beschäftigt.",
+    "minutes": 2
+   }
+  ],
+  "causes": [
+   {
+    "id": "disabled",
+    "label": "Konto ist deaktiviert",
+    "correct": true
+   },
+   {
+    "id": "locked",
+    "label": "Konto ist gesperrt",
+    "correct": false
+   },
+   {
+    "id": "deleted",
+    "label": "Konto wurde gelöscht",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "enable",
+    "label": "Konto im Active Directory aktivieren",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_enabled"
+    }
+   },
+   {
+    "id": "newacc",
+    "label": "Neues Konto anlegen lassen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 4,
+    "item": "",
+    "effect": "none",
+    "fail": "Ein Zweitkonto verursacht Chaos bei Berechtigungen. Das alte Konto existiert noch.",
+    "returns": ""
+   },
+   {
+    "id": "reinstall",
+    "label": "Windows komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 8,
+    "item": "",
+    "effect": "none",
+    "fail": "Neuinstallation war unnötig und hat das eigentliche Problem nicht gelöst. Der Nutzer hat einen halben Tag verloren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_accounts",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_disable"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "onboarding",
+  "title": "Onboarding: Neuer Mitarbeiter {newname}",
+  "category": "Account",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 0,
+  "target": "none",
+  "descriptions": [
+   "Hallo IT,\nab heute beginnt {newname} als {newtitle} in der Abteilung {newdept}.\nBitte Benutzerkonto anlegen: Benutzername {newuser}, Abteilung {newdept} inkl. der üblichen Abteilungsgruppen.\nDanke, Sabine (HR)"
+  ],
+  "diagnostics": [
+   {
+    "id": "hrinfo",
+    "label": "Details bei HR erfragen",
+    "mode": "interview",
+    "result": "Benutzername: {newuser} | Abteilung: {newdept} | Gruppen: {newgroups}",
+    "minutes": 1
+   },
+   {
+    "id": "desk",
+    "label": "Arbeitsplatz prüfen",
+    "mode": "remote",
+    "result": "Zugewiesener Arbeitsplatz {host} ist einsatzbereit.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "newhire",
+    "label": "Neuer Mitarbeiter benötigt Konto und Berechtigungen",
+    "correct": true
+   },
+   {
+    "id": "transfer",
+    "label": "Abteilungswechsel",
+    "correct": false
+   },
+   {
+    "id": "guest",
+    "label": "Gastzugang reicht",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "create",
+    "label": "Konto {newuser} mit Abteilungsgruppen im AD anlegen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_user_exists"
+    }
+   },
+   {
+    "id": "share",
+    "label": "Zugangsdaten eines Kollegen weitergeben",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Accounts werden nie geteilt! Datenschutz- und Sicherheitsverstoß.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_onboarding",
+  "xp": 60,
+  "money": 25,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "offboarding",
+  "title": "Offboarding: Konto einer Ex-Praktikantin",
+  "category": "Access Management",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 2,
+  "target": "none",
+  "descriptions": [
+   "Hallo IT,\nLena Ott (Praktikantin Marketing) hat uns bereits vor Monaten verlassen. Laut Audit ist ihr Konto 'praktikant.alt' noch aktiv. Bitte umgehend deaktivieren.\nSabine (HR)"
+  ],
+  "diagnostics": [
+   {
+    "id": "status",
+    "label": "Kontostatus von praktikant.alt prüfen",
+    "mode": "remote",
+    "result": "{ad_status_x}",
+    "minutes": 1
+   },
+   {
+    "id": "logon",
+    "label": "Letzte Anmeldung prüfen",
+    "mode": "remote",
+    "result": "Letzte Anmeldung vor 120 Tagen. Konto weiterhin aktiviert und Mitglied in FS-Marketing-RW.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "stale",
+    "label": "Verwaistes Konto eines ausgeschiedenen Mitarbeiters",
+    "correct": true
+   },
+   {
+    "id": "active",
+    "label": "Konto wird noch benötigt",
+    "correct": false
+   },
+   {
+    "id": "hack",
+    "label": "Konto wurde gehackt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "disable",
+    "label": "Konto praktikant.alt im AD deaktivieren",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_disabled",
+     "user": "praktikant.alt"
+    }
+   },
+   {
+    "id": "pw",
+    "label": "Nur Passwort ändern",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das Konto bleibt aktiv und behält alle Rechte - Offboarding heißt deaktivieren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_accounts",
+  "xp": 45,
+  "money": 15,
+  "setup": [],
+  "context": {
+   "reporter": "krueger"
+  },
+  "unique": true
+ },
+ {
+  "id": "mfa_setup",
+  "title": "Neues Smartphone - MFA einrichten",
+  "category": "Account",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "none",
+  "descriptions": [
+   "Ich habe ein neues Diensthandy. Die Authenticator-App fragt nach einer Einrichtung - bei mir ist MFA aber plötzlich aus?",
+   "Bitte MFA für mein Konto (wieder) aktivieren, ich habe ein neues Handy."
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "ask",
+    "label": "Gerät des Nutzers erfragen",
+    "mode": "interview",
+    "result": "Neues Firmen-Smartphone, Authenticator-App ist installiert.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "mfa",
+    "label": "MFA ist für das Konto deaktiviert",
+    "correct": true
+   },
+   {
+    "id": "phone",
+    "label": "Smartphone defekt",
+    "correct": false
+   },
+   {
+    "id": "locked",
+    "label": "Konto gesperrt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "mfa",
+    "label": "MFA im Active Directory aktivieren",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_mfa_enabled"
+    }
+   },
+   {
+    "id": "sms",
+    "label": "Einmal-Codes per privater Mail senden",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Unsicher und löst das Problem nicht.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_mfa",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_mfa_off"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "vpn_access",
+  "title": "Kein VPN-Zugriff im Homeoffice",
+  "category": "Access Management",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Seit gestern komme ich im Homeoffice nicht mehr ins VPN: \"Benutzer nicht berechtigt\".",
+   "VPN-Anmeldung schlägt fehl: Zugriff verweigert. Ich bin morgen beim Kunden und brauche das!"
+  ],
+  "diagnostics": [
+   {
+    "id": "groups",
+    "label": "Gruppenmitgliedschaften prüfen (AD)",
+    "mode": "remote",
+    "result": "Mitglied in: {groups}",
+    "minutes": 1
+   },
+   {
+    "id": "vpnlog",
+    "label": "VPN-Protokoll prüfen",
+    "mode": "remote",
+    "result": "FW01: VPN-Anmeldung {username} abgelehnt - nicht Mitglied in VPN-Users.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "group",
+    "label": "Benutzer fehlt in der Gruppe VPN-Users",
+    "correct": true
+   },
+   {
+    "id": "fw",
+    "label": "Firewall blockiert VPN",
+    "correct": false
+   },
+   {
+    "id": "pw",
+    "label": "Passwort abgelaufen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "addgroup",
+    "label": "Benutzer zur Gruppe VPN-Users hinzufügen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_in_group",
+     "group": "VPN-Users"
+    }
+   },
+   {
+    "id": "rdp",
+    "label": "RDP-Port in der Firewall öffnen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Gefährlich! RDP darf nie aus dem Internet erreichbar sein. Maßnahme verworfen.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_vpn",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "ad_remove_group",
+    "group": "VPN-Users"
+   }
+  ],
+  "context": {
+   "group": "VPN-Users",
+   "dept_filter": [
+    "sales",
+    "management",
+    "development"
+   ]
+  },
+  "unique": false
+ },
+ {
+  "id": "pc_psu",
+  "title": "PC startet nicht mehr",
+  "category": "Hardware",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein PC geht einfach nicht mehr an. Kein Licht, kein Ton. Gestern roch es kurz komisch.",
+   "Der Rechner ist tot - Einschaltknopf tut nichts."
+  ],
+  "diagnostics": [
+   {
+    "id": "socket",
+    "label": "Stromkabel und Steckdose prüfen",
+    "mode": "onsite",
+    "result": "Steckdose liefert Strom, Kaltgerätekabel ist in Ordnung.",
+    "minutes": 1
+   },
+   {
+    "id": "led",
+    "label": "Netzteil-LED und Lüfter prüfen",
+    "mode": "onsite",
+    "result": "Netzteil-LED bleibt dunkel, kein Lüftergeräusch. Leichter Brandgeruch am Netzteil.",
+    "minutes": 2
+   },
+   {
+    "id": "ask",
+    "label": "Nutzer befragen",
+    "mode": "interview",
+    "result": "\"Gestern Abend hat es kurz geknackt und verbrannt gerochen.\"",
+    "minutes": 1
+   },
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "psu",
+    "label": "Netzteil defekt",
+    "correct": true
+   },
+   {
+    "id": "ram",
+    "label": "Arbeitsspeicher defekt",
+    "correct": false
+   },
+   {
+    "id": "disk",
+    "label": "Festplatte defekt",
+    "correct": false
+   },
+   {
+    "id": "account",
+    "label": "Konto gesperrt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "psu",
+    "label": "Netzteil austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 4,
+    "item": "psu",
+    "effect": "pc_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "ram",
+    "label": "RAM-Modul tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "ram",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "ssd",
+    "label": "Festplatte tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 4,
+    "item": "ssd",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_pc_hardware",
+  "xp": 45,
+  "money": 15,
+  "setup": [
+   {
+    "type": "pc_break",
+    "issue": "psu"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "pc_ram",
+  "title": "PC piept beim Start, Bildschirm schwarz",
+  "category": "Hardware",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein PC macht beim Start lange Pieptöne und der Bildschirm bleibt schwarz.",
+   "Rechner piept dreimal und startet nicht. Was ist da los?"
+  ],
+  "diagnostics": [
+   {
+    "id": "beep",
+    "label": "Piepcode auswerten",
+    "mode": "onsite",
+    "result": "Piepcode: 3x lang = Speicherfehler (laut Hersteller-Handbuch).",
+    "minutes": 1
+   },
+   {
+    "id": "monitor",
+    "label": "Monitor und Kabel prüfen",
+    "mode": "onsite",
+    "result": "Monitor bekommt kein Signal, Kabel ist korrekt angeschlossen.",
+    "minutes": 1
+   },
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "ram",
+    "label": "Arbeitsspeicher defekt",
+    "correct": true
+   },
+   {
+    "id": "psu",
+    "label": "Netzteil defekt",
+    "correct": false
+   },
+   {
+    "id": "monitor",
+    "label": "Monitor defekt",
+    "correct": false
+   },
+   {
+    "id": "gpu",
+    "label": "Treiberproblem",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "ram",
+    "label": "RAM-Modul austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 3,
+    "item": "ram",
+    "effect": "pc_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "monitor",
+    "label": "Monitor tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 2,
+    "item": "monitor",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "psu",
+    "label": "Netzteil tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 4,
+    "item": "psu",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_pc_hardware",
+  "xp": 45,
+  "money": 15,
+  "setup": [
+   {
+    "type": "pc_break",
+    "issue": "ram"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "pc_disk",
+  "title": "PC extrem langsam, Klickgeräusche",
+  "category": "Hardware",
+  "priority": [
+   "HIGH",
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein PC ist seit Tagen extrem langsam, manchmal friert alles ein und es klackert im Gehäuse.",
+   "Beim Start kam eine Meldung \"S.M.A.R.T. Fehler\". Jetzt hängt alles."
+  ],
+  "diagnostics": [
+   {
+    "id": "smart",
+    "label": "S.M.A.R.T.-Werte auslesen",
+    "mode": "onsite",
+    "result": "Datenträger 0: 1.284 wiederzugewiesene Sektoren - Status: FEHLERHAFT.",
+    "minutes": 2
+   },
+   {
+    "id": "taskmgr",
+    "label": "Ressourcenauslastung prüfen",
+    "mode": "remote",
+    "result": "CPU 12 %, RAM 41 %, Datenträger 100 % bei 0,3 MB/s.",
+    "minutes": 1
+   },
+   {
+    "id": "noise",
+    "label": "Geräusche prüfen",
+    "mode": "onsite",
+    "result": "Deutliches rhythmisches Klicken aus dem Laufwerksschacht.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "disk",
+    "label": "Festplatte defekt",
+    "correct": true
+   },
+   {
+    "id": "ram",
+    "label": "Zu wenig Arbeitsspeicher",
+    "correct": false
+   },
+   {
+    "id": "virus",
+    "label": "Virenbefall",
+    "correct": false
+   },
+   {
+    "id": "network",
+    "label": "Netzwerk langsam",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "ssd",
+    "label": "Festplatte durch SSD ersetzen und Image einspielen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 6,
+    "item": "ssd",
+    "effect": "pc_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_hdd"
+   },
+   {
+    "id": "ram",
+    "label": "RAM aufrüsten",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "ram",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "defrag",
+    "label": "Defragmentierung starten",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 4,
+    "item": "",
+    "effect": "none",
+    "fail": "Defragmentierung belastet eine sterbende Platte zusätzlich!",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_pc_hardware",
+  "xp": 55,
+  "money": 15,
+  "setup": [
+   {
+    "type": "pc_break",
+    "issue": "disk"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "keyboard",
+  "title": "Tastatur defekt",
+  "category": "Hardware",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mir ist Kaffee über die Tastatur gelaufen. Jetzt gehen einige Tasten nicht mehr.",
+   "Die Tasten E, R und T reagieren nicht mehr. Sehr ungünstig beim Schreiben."
+  ],
+  "diagnostics": [
+   {
+    "id": "look",
+    "label": "Tastatur begutachten",
+    "mode": "onsite",
+    "result": "Klebrige Rückstände unter den Tasten, mehrere Tasten ohne Funktion.",
+    "minutes": 1
+   },
+   {
+    "id": "osk",
+    "label": "Bildschirmtastatur testen",
+    "mode": "onsite",
+    "result": "Mit der Bildschirmtastatur funktioniert die Eingabe einwandfrei.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "keyboard",
+    "label": "Tastatur durch Flüssigkeit beschädigt",
+    "correct": true
+   },
+   {
+    "id": "driver",
+    "label": "Tastaturtreiber fehlerhaft",
+    "correct": false
+   },
+   {
+    "id": "layout",
+    "label": "Falsches Tastaturlayout",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "keyboard",
+    "label": "Tastatur austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "keyboard",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "driver",
+    "label": "Tastaturtreiber neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_peripherals",
+  "xp": 25,
+  "money": 10,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "mouse",
+  "title": "Maus reagiert nicht",
+  "category": "Hardware",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "employee_pc",
+  "descriptions": [
+   "Meine Maus spinnt: der Zeiger springt wild herum oder bewegt sich gar nicht.",
+   "Maus funktioniert nur noch, wenn ich am Kabel wackle."
+  ],
+  "diagnostics": [
+   {
+    "id": "look",
+    "label": "Maus und Kabel prüfen",
+    "mode": "onsite",
+    "result": "Kabelbruch direkt am Mausgehäuse sichtbar.",
+    "minutes": 1
+   },
+   {
+    "id": "port",
+    "label": "Anderen USB-Port testen",
+    "mode": "onsite",
+    "result": "Auch an anderem USB-Port derselbe Fehler.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "mouse",
+    "label": "Maus defekt (Kabelbruch)",
+    "correct": true
+   },
+   {
+    "id": "usb",
+    "label": "USB-Port defekt",
+    "correct": false
+   },
+   {
+    "id": "driver",
+    "label": "Treiberproblem",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "mouse",
+    "label": "Maus austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "mouse",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "driver",
+    "label": "Maustreiber neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_peripherals",
+  "xp": 20,
+  "money": 10,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "monitor",
+  "title": "Bildschirm bleibt schwarz",
+  "category": "Hardware",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein Bildschirm bleibt schwarz, aber der PC läuft (Lüfter hört man).",
+   "Monitor zeigt nichts mehr an, die Power-LED ist aus."
+  ],
+  "diagnostics": [
+   {
+    "id": "cable",
+    "label": "Monitorkabel prüfen",
+    "mode": "onsite",
+    "result": "DisplayPort-Kabel sitzt fest, Stromkabel steckt.",
+    "minutes": 1
+   },
+   {
+    "id": "swap",
+    "label": "Monitor an anderem PC testen",
+    "mode": "onsite",
+    "result": "Monitor bleibt auch am Testgerät dunkel, Power-LED aus.",
+    "minutes": 2
+   },
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "monitor",
+    "label": "Monitor defekt",
+    "correct": true
+   },
+   {
+    "id": "gpu",
+    "label": "Grafikkarte defekt",
+    "correct": false
+   },
+   {
+    "id": "pc",
+    "label": "PC startet nicht",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "monitor",
+    "label": "Monitor austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 2,
+    "item": "monitor",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "cable",
+    "label": "Kabel tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "cable",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "driver",
+    "label": "Grafiktreiber neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_peripherals",
+  "xp": 30,
+  "money": 10,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "bsod",
+  "title": "Bluescreen nach Update",
+  "category": "Software",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Nach dem Update gestern bekomme ich ständig einen blauen Bildschirm und der PC startet neu.",
+   "BLUESCREEN! Fehlercode irgendwas mit DRIVER_IRQL. Ich kann nicht arbeiten."
+  ],
+  "diagnostics": [
+   {
+    "id": "code",
+    "label": "Stopcode ablesen",
+    "mode": "onsite",
+    "result": "Stopcode: DRIVER_IRQL_NOT_LESS_OR_EQUAL (netadapter_v2.sys).",
+    "minutes": 1
+   },
+   {
+    "id": "history",
+    "label": "Updateverlauf prüfen",
+    "mode": "remote",
+    "result": "Gestern installiert: Netzwerkadapter-Treiber 2.0.1 (optional).",
+    "minutes": 1
+   },
+   {
+    "id": "memtest",
+    "label": "Speichertest durchführen",
+    "mode": "onsite",
+    "result": "Speichertest: keine Fehler gefunden.",
+    "minutes": 3
+   }
+  ],
+  "causes": [
+   {
+    "id": "driver",
+    "label": "Fehlerhafter Treiber nach Update",
+    "correct": true
+   },
+   {
+    "id": "ram",
+    "label": "Arbeitsspeicher defekt",
+    "correct": false
+   },
+   {
+    "id": "virus",
+    "label": "Malware",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "rollback",
+    "label": "Abgesicherter Modus: Treiber zurücksetzen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 4,
+    "item": "",
+    "effect": "pc_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "ram",
+    "label": "RAM-Modul tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "ram",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "reinstall",
+    "label": "Windows komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 8,
+    "item": "",
+    "effect": "none",
+    "fail": "Neuinstallation war unnötig und hat das eigentliche Problem nicht gelöst. Der Nutzer hat einen halben Tag verloren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_bsod",
+  "xp": 45,
+  "money": 15,
+  "setup": [
+   {
+    "type": "pc_break",
+    "issue": "bsod"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "net_adapter",
+  "title": "Laptop hat im Büro kein LAN",
+  "category": "Hardware",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 3,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein Laptop hat am Schreibtisch kein Netzwerk mehr über das Kabel. WLAN geht.",
+   "LAN am Laptop tot, Kollegen haben Netzwerk."
+  ],
+  "diagnostics": [
+   {
+    "id": "adapter",
+    "label": "USB-Netzwerkadapter prüfen",
+    "mode": "onsite",
+    "result": "Adapter-LED leuchtet nicht, Gerät wird im Geräte-Manager nicht erkannt.",
+    "minutes": 1
+   },
+   {
+    "id": "cable",
+    "label": "Kabel an anderem Gerät testen",
+    "mode": "onsite",
+    "result": "Kabel funktioniert an einem anderen Gerät einwandfrei.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "adapter",
+    "label": "USB-Netzwerkadapter defekt",
+    "correct": true
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   },
+   {
+    "id": "switch",
+    "label": "Switch ausgefallen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "adapter",
+    "label": "USB-Netzwerkadapter austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "net_adapter",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "cable",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_network_client",
+  "xp": 30,
+  "money": 15,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "cable",
+  "title": "Kein Netzwerk am Arbeitsplatz",
+  "category": "Network",
+  "priority": [
+   "HIGH",
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 6,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich habe weder Internet noch Zugriff auf Laufwerke. Unten rechts ist ein gelbes Ausrufezeichen.",
+   "Kein Netzwerk! Bei meinem Nachbarn geht alles."
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   },
+   {
+    "id": "port",
+    "label": "Switchport prüfen",
+    "mode": "remote",
+    "result": "{port_status}",
+    "minutes": 1
+   },
+   {
+    "id": "cablecheck",
+    "label": "Netzwerkkabel prüfen",
+    "mode": "onsite",
+    "result": "Rastnase am Stecker abgebrochen, Kabel stark geknickt.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel defekt",
+    "correct": true
+   },
+   {
+    "id": "nic",
+    "label": "Netzwerkkarte defekt",
+    "correct": false
+   },
+   {
+    "id": "dhcp",
+    "label": "DHCP-Server ausgefallen",
+    "correct": false
+   },
+   {
+    "id": "switch",
+    "label": "Switch ausgefallen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "cable",
+    "effect": "port_up",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "nic",
+    "label": "Netzwerkkarte tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 4,
+    "item": "nic",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "ipconfig",
+    "label": "IP-Adresse erneuern (ipconfig /renew)",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_network_client",
+  "xp": 40,
+  "money": 15,
+  "setup": [
+   {
+    "type": "port_down"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "nic",
+  "title": "Netzwerkverbindung bricht ständig ab",
+  "category": "Network",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein Netzwerk ist komplett weg. Das Kabel habe ich schon neu eingesteckt.",
+   "Keine Verbindung, Netzwerksymbol zeigt 'Kabel nicht angeschlossen' obwohl es steckt."
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   },
+   {
+    "id": "port",
+    "label": "Switchport prüfen",
+    "mode": "remote",
+    "result": "{port_status}",
+    "minutes": 1
+   },
+   {
+    "id": "cable",
+    "label": "Kabel an anderem Gerät testen",
+    "mode": "onsite",
+    "result": "Das Kabel funktioniert an einem Testgerät problemlos.",
+    "minutes": 1
+   },
+   {
+    "id": "devmgr",
+    "label": "Geräte-Manager prüfen",
+    "mode": "onsite",
+    "result": "Netzwerkadapter: Gerät kann nicht gestartet werden (Code 10).",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "nic",
+    "label": "Netzwerkkarte defekt",
+    "correct": true
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   },
+   {
+    "id": "switch",
+    "label": "Switch ausgefallen",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "nic",
+    "label": "Netzwerkkarte austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 4,
+    "item": "nic",
+    "effect": "port_up",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "cable",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_network_client",
+  "xp": 45,
+  "money": 15,
+  "setup": [
+   {
+    "type": "port_down"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "dhcp_exhausted",
+  "title": "Neue Geräte erhalten keine IP-Adresse",
+  "category": "Network",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "network",
+  "descriptions": [
+   "Unsere neuen Laptops bekommen nur eine 169.254.x.x-Adresse und haben kein Netzwerk!",
+   "Gäste-Laptops und neue Geräte kommen nicht ins Netz - IP 169.254..."
+  ],
+  "diagnostics": [
+   {
+    "id": "ip",
+    "label": "IP-Konfiguration am Gerät prüfen",
+    "mode": "remote",
+    "result": "IPv4: 169.254.12.77 (APIPA) - kein DHCP-Server geantwortet.",
+    "minutes": 1
+   },
+   {
+    "id": "dhcp",
+    "label": "DHCP-Bereich prüfen",
+    "mode": "remote",
+    "result": "{dhcp_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "pool",
+    "label": "DHCP-Adresspool erschöpft",
+    "correct": true
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   },
+   {
+    "id": "dns",
+    "label": "DNS-Ausfall",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "pool",
+    "label": "DHCP-Bereich erweitern oder Leases bereinigen (Network Monitor)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "dhcp_ok"
+    }
+   },
+   {
+    "id": "static",
+    "label": "Allen Geräten manuell statische IPs geben",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 5,
+    "item": "",
+    "effect": "none",
+    "fail": "Statische IPs führen zu Adresskonflikten und lösen das Grundproblem nicht.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_dhcp",
+  "xp": 60,
+  "money": 25,
+  "setup": [
+   {
+    "type": "dhcp_exhaust"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "internet_down",
+  "title": "Kein Internet im ganzen Haus",
+  "category": "Network",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "network",
+  "descriptions": [
+   "Das Internet ist komplett weg! Kein Kundenportal, keine Cloud, nichts.",
+   "ALLE haben kein Internet. Bitte dringend prüfen!"
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Externen Host anpingen",
+    "mode": "remote",
+    "result": "{ping_external}",
+    "minutes": 1
+   },
+   {
+    "id": "net",
+    "label": "Netzwerkgeräte prüfen (Network Monitor)",
+    "mode": "remote",
+    "result": "{net_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "edge",
+    "label": "Störung an Router/Firewall bzw. Uplink",
+    "correct": true
+   },
+   {
+    "id": "dns",
+    "label": "Nur DNS defekt",
+    "correct": false
+   },
+   {
+    "id": "clients",
+    "label": "Alle PCs defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "fix",
+    "label": "Router/Firewall im Network Monitor wiederherstellen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "internet_ok"
+    }
+   },
+   {
+    "id": "restartall",
+    "label": "Alle Mitarbeiter-PCs neu starten lassen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_internet",
+  "xp": 70,
+  "money": 30,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "switch_down",
+  "title": "Ganze Abteilung ohne Netzwerk",
+  "category": "Network",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "network",
+  "descriptions": [
+   "Bei uns in der Abteilung hat niemand mehr Netzwerk!",
+   "Komplette Etage offline - Telefone und PCs."
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Clients der Abteilung anpingen",
+    "mode": "remote",
+    "result": "Alle Clients hinter {device} antworten nicht.",
+    "minutes": 1
+   },
+   {
+    "id": "net",
+    "label": "Switch-Status prüfen",
+    "mode": "remote",
+    "result": "{device_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "switch",
+    "label": "Access-Switch ausgefallen",
+    "correct": true
+   },
+   {
+    "id": "cables",
+    "label": "Alle Kabel defekt",
+    "correct": false
+   },
+   {
+    "id": "dhcp",
+    "label": "DHCP voll",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "fix",
+    "label": "Switch {device} wiederherstellen (Neustart/Config/Hardware)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "network_device_up"
+    }
+   },
+   {
+    "id": "cables",
+    "label": "Alle Netzwerkkabel tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 6,
+    "item": "cable",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_switch",
+  "xp": 70,
+  "money": 30,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "outlook",
+  "title": "Outlook startet nicht",
+  "category": "Email",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 6,
+  "target": "employee_pc",
+  "descriptions": [
+   "Outlook hängt beim Start bei 'Profil wird geladen'. Ich komme nicht an meine Mails.",
+   "Outlook startet nicht mehr - Fehler beim Öffnen der Datendatei."
+  ],
+  "diagnostics": [
+   {
+    "id": "events",
+    "label": "Ereignisanzeige prüfen",
+    "mode": "remote",
+    "result": "Outlook: Datendatei (OST) beschädigt - Fehler 0x8004010F.",
+    "minutes": 1
+   },
+   {
+    "id": "webmail",
+    "label": "Webmail-Zugang testen",
+    "mode": "remote",
+    "result": "Webmail funktioniert - Postfach auf dem Server ist in Ordnung.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "ost",
+    "label": "Beschädigtes Outlook-Profil/OST-Datei",
+    "correct": true
+   },
+   {
+    "id": "server",
+    "label": "Mailserver ausgefallen",
+    "correct": false
+   },
+   {
+    "id": "account",
+    "label": "Konto gesperrt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "profile",
+    "label": "Outlook-Profil neu anlegen",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "mailserver",
+    "label": "Mailserver neu starten",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Der Mailserver läuft einwandfrei - Neustart hat alle Nutzer kurz getrennt.",
+    "returns": ""
+   },
+   {
+    "id": "reinstall",
+    "label": "Windows komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 8,
+    "item": "",
+    "effect": "none",
+    "fail": "Neuinstallation war unnötig und hat das eigentliche Problem nicht gelöst. Der Nutzer hat einen halben Tag verloren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_outlook",
+  "xp": 35,
+  "money": 15,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "software",
+  "title": "Software-Installation benötigt",
+  "category": "Software",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich brauche für ein Projekt das Grafikprogramm 'PixelStudio'. Kann ich mir das selbst installieren?",
+   "Bitte die Software 'PDF-Editor Pro' auf meinem Rechner installieren."
+  ],
+  "diagnostics": [
+   {
+    "id": "license",
+    "label": "Lizenzverfügbarkeit prüfen",
+    "mode": "remote",
+    "result": "Lizenzen verfügbar: 4 von 10 frei. Software ist freigegeben.",
+    "minutes": 1
+   },
+   {
+    "id": "approve",
+    "label": "Freigabe des Vorgesetzten prüfen",
+    "mode": "remote",
+    "result": "Freigabe durch Abteilungsleitung liegt vor.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "request",
+    "label": "Standard-Softwareanforderung",
+    "correct": true
+   },
+   {
+    "id": "malware",
+    "label": "Verdacht auf Schadsoftware",
+    "correct": false
+   },
+   {
+    "id": "hardware",
+    "label": "Hardware zu schwach",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "deploy",
+    "label": "Software über Softwareverteilung zuweisen",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "admin",
+    "label": "Benutzer lokale Adminrechte geben",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Sicherheitsrisiko! Nutzer erhalten keine Adminrechte. Maßnahme verworfen.",
+    "returns": ""
+   },
+   {
+    "id": "usb",
+    "label": "Installer vom privaten USB-Stick nutzen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Niemals Software aus unbekannten Quellen! Abgebrochen.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_software",
+  "xp": 25,
+  "money": 10,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "excel_crash",
+  "title": "Excel stürzt beim Start ab",
+  "category": "Software",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "employee_pc",
+  "descriptions": [
+   "Excel stürzt sofort nach dem Start ab. Ich muss heute den Monatsabschluss machen!",
+   "Excel öffnet sich kurz und schließt sich dann wieder."
+  ],
+  "diagnostics": [
+   {
+    "id": "safe",
+    "label": "Excel im abgesicherten Modus starten",
+    "mode": "remote",
+    "result": "Im abgesicherten Modus (ohne Add-Ins) startet Excel problemlos.",
+    "minutes": 1
+   },
+   {
+    "id": "addins",
+    "label": "Add-Ins prüfen",
+    "mode": "remote",
+    "result": "COM-Add-In 'PDFTool Export 1.2' verursacht Ausnahme beim Laden.",
+    "minutes": 2
+   }
+  ],
+  "causes": [
+   {
+    "id": "addin",
+    "label": "Fehlerhaftes Add-In",
+    "correct": true
+   },
+   {
+    "id": "office",
+    "label": "Office-Installation beschädigt",
+    "correct": false
+   },
+   {
+    "id": "file",
+    "label": "Datei beschädigt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "disable",
+    "label": "Fehlerhaftes Add-In deaktivieren",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "repair",
+    "label": "Office komplett neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 6,
+    "item": "",
+    "effect": "none",
+    "fail": "Nach der Neuinstallation lädt das Add-In wieder und Excel stürzt erneut ab.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_office",
+  "xp": 35,
+  "money": 15,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "erp_slow",
+  "title": "ERP-System extrem langsam",
+  "category": "Server",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 4,
+  "target": "server",
+  "descriptions": [
+   "Das ERP braucht für jede Buchung über eine Minute. Die ganze Buchhaltung steht!",
+   "ERP hängt ständig. Wir können keine Aufträge erfassen."
+  ],
+  "diagnostics": [
+   {
+    "id": "status",
+    "label": "Serverstatus APP01 prüfen",
+    "mode": "remote",
+    "result": "{server_status}",
+    "minutes": 1
+   },
+   {
+    "id": "top",
+    "label": "Prozessliste prüfen",
+    "mode": "remote",
+    "result": "{top_process}",
+    "minutes": 1
+   },
+   {
+    "id": "ping",
+    "label": "Ping auf den Arbeitsplatz",
+    "mode": "remote",
+    "result": "{ping_host}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "process",
+    "label": "Prozess mit Dauerlast auf dem Server",
+    "correct": true
+   },
+   {
+    "id": "network",
+    "label": "Netzwerk überlastet",
+    "correct": false
+   },
+   {
+    "id": "client",
+    "label": "Client-PCs zu langsam",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "kill",
+    "label": "Hängenden Prozess im Server Manager beenden",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "server_cpu_ok"
+    }
+   },
+   {
+    "id": "ram",
+    "label": "RAM in den Client-PCs aufrüsten",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "ram",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_server_performance",
+  "xp": 60,
+  "money": 25,
+  "setup": [
+   {
+    "type": "server_issue",
+    "issue": "cpu_runaway"
+   }
+  ],
+  "context": {
+   "server": "APP01"
+  },
+  "unique": false
+ },
+ {
+  "id": "cert_expired",
+  "title": "Intranet zeigt Zertifikatsfehler",
+  "category": "Server",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 2,
+  "weight": 3,
+  "target": "server",
+  "descriptions": [
+   "Beim Aufruf des Intranets kommt eine Warnung 'Verbindung nicht sicher'.",
+   "Kundenportal: Zertifikatswarnung! Kunden rufen schon an."
+  ],
+  "diagnostics": [
+   {
+    "id": "cert",
+    "label": "Zertifikat im Browser prüfen",
+    "mode": "remote",
+    "result": "Zertifikat für intranet.nordwind-logistik.de abgelaufen gestern 23:59.",
+    "minutes": 1
+   },
+   {
+    "id": "service",
+    "label": "Dienststatus WEB01 prüfen",
+    "mode": "remote",
+    "result": "{service_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "cert",
+    "label": "TLS-Zertifikat abgelaufen",
+    "correct": true
+   },
+   {
+    "id": "dns",
+    "label": "DNS-Fehler",
+    "correct": false
+   },
+   {
+    "id": "hack",
+    "label": "Website gehackt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "renew",
+    "label": "Dienst 'TLS-Zertifikat' auf WEB01 neu starten (Erneuerung)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "service_running"
+    }
+   },
+   {
+    "id": "ignore",
+    "label": "Nutzern sagen, sie sollen die Warnung wegklicken",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Unsicher! Nutzer werden so trainiert, Warnungen zu ignorieren.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_certificates",
+  "xp": 50,
+  "money": 15,
+  "setup": [
+   {
+    "type": "service_stop"
+   }
+  ],
+  "context": {
+   "server": "WEB01",
+   "service": "TLS-Zertifikat"
+  },
+  "unique": false
+ },
+ {
+  "id": "printer_jam",
+  "title": "Drucker druckt nicht - Papierstau?",
+  "category": "Printer",
+  "priority": [
+   "LOW",
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 6,
+  "target": "printer",
+  "descriptions": [
+   "Der Drucker {printer} druckt nicht mehr. Display blinkt rot.",
+   "Unser Abteilungsdrucker steht - irgendwo hängt Papier."
+  ],
+  "diagnostics": [
+   {
+    "id": "display",
+    "label": "Druckerdisplay ablesen",
+    "mode": "onsite",
+    "result": "{printer_status}",
+    "minutes": 1
+   },
+   {
+    "id": "queue",
+    "label": "Druckwarteschlange prüfen",
+    "mode": "remote",
+    "result": "Warteschlange: 6 Aufträge wartend, Drucker meldet Fehler.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "jam",
+    "label": "Papierstau",
+    "correct": true
+   },
+   {
+    "id": "toner",
+    "label": "Toner leer",
+    "correct": false
+   },
+   {
+    "id": "driver",
+    "label": "Treiber defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "clear",
+    "label": "Papierstau beseitigen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 2,
+    "item": "",
+    "effect": "printer_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "toner",
+    "label": "Toner wechseln",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "toner",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "driver",
+    "label": "Druckertreiber neu installieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 25,
+  "money": 15,
+  "setup": [
+   {
+    "type": "printer_issue",
+    "issue": "jam"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "printer_toner",
+  "title": "Ausdrucke blass und streifig",
+  "category": "Printer",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 5,
+  "target": "printer",
+  "descriptions": [
+   "Alle Ausdrucke von {printer} sind blass und haben Streifen.",
+   "Drucker zeigt 'Toner niedrig' und druckt kaum noch lesbar."
+  ],
+  "diagnostics": [
+   {
+    "id": "display",
+    "label": "Druckerdisplay ablesen",
+    "mode": "onsite",
+    "result": "{printer_status}",
+    "minutes": 1
+   },
+   {
+    "id": "testpage",
+    "label": "Testseite drucken",
+    "mode": "remote",
+    "result": "Testseite: gleichmäßig blass über die gesamte Seite.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "toner",
+    "label": "Tonerkartusche leer",
+    "correct": true
+   },
+   {
+    "id": "drum",
+    "label": "Trommel verschmutzt",
+    "correct": false
+   },
+   {
+    "id": "paper",
+    "label": "Falsches Papier",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "toner",
+    "label": "Tonerkartusche wechseln",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "toner",
+    "effect": "printer_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "clean",
+    "label": "Drucker innen reinigen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 20,
+  "money": 10,
+  "setup": [
+   {
+    "type": "printer_issue",
+    "issue": "toner"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "printer_queue",
+  "title": "Druckaufträge hängen",
+  "category": "Printer",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "printer",
+  "descriptions": [
+   "Mein Druckauftrag kommt nicht raus, und alle nach mir auch nicht.",
+   "Drucker {printer}: Aufträge bleiben in der Warteschlange stehen."
+  ],
+  "diagnostics": [
+   {
+    "id": "queue",
+    "label": "Druckwarteschlange prüfen",
+    "mode": "remote",
+    "result": "Auftrag 'Bericht_Q3.pdf' (842 MB) hängt mit Status 'Fehler - wird gedruckt'. Dahinter 9 weitere.",
+    "minutes": 1
+   },
+   {
+    "id": "display",
+    "label": "Druckerdisplay ablesen",
+    "mode": "onsite",
+    "result": "{printer_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "job",
+    "label": "Hängender Druckauftrag blockiert die Warteschlange",
+    "correct": true
+   },
+   {
+    "id": "toner",
+    "label": "Toner leer",
+    "correct": false
+   },
+   {
+    "id": "network",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "purge",
+    "label": "Hängenden Auftrag aus der Warteschlange löschen",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 1,
+    "item": "",
+    "effect": "printer_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "printer",
+    "label": "Drucker austauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 5,
+    "item": "printer",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 25,
+  "money": 15,
+  "setup": [
+   {
+    "type": "printer_issue",
+    "issue": "queue"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "printer_driver",
+  "title": "Drucker druckt nur Zeichensalat",
+  "category": "Printer",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "printer",
+  "descriptions": [
+   "Der Drucker {printer} druckt seitenweise wirre Zeichen statt meines Dokuments.",
+   "Nur Hieroglyphen auf dem Papier!"
+  ],
+  "diagnostics": [
+   {
+    "id": "testpage",
+    "label": "Testseite vom Drucker selbst drucken",
+    "mode": "onsite",
+    "result": "Interne Testseite wird einwandfrei gedruckt.",
+    "minutes": 1
+   },
+   {
+    "id": "driver",
+    "label": "Treiberversion prüfen",
+    "mode": "remote",
+    "result": "Clients nutzen PCL6-Treiber v1.0 - Drucker erwartet PostScript.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "driver",
+    "label": "Falscher Druckertreiber",
+    "correct": true
+   },
+   {
+    "id": "hw",
+    "label": "Drucker-Hardware defekt",
+    "correct": false
+   },
+   {
+    "id": "toner",
+    "label": "Toner leer",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "driver",
+    "label": "Korrekten Druckertreiber verteilen",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 2,
+    "item": "",
+    "effect": "printer_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "printer",
+    "label": "Drucker austauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 5,
+    "item": "printer",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 25,
+  "money": 15,
+  "setup": [
+   {
+    "type": "printer_issue",
+    "issue": "driver"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "printer_hw",
+  "title": "Drucker komplett defekt",
+  "category": "Printer",
+  "priority": [
+   "MEDIUM"
+  ],
+  "min_level": 2,
+  "weight": 2,
+  "target": "printer",
+  "descriptions": [
+   "{printer} zeigt 'Fehler C6000 - Fixiereinheit' und startet nicht mehr.",
+   "Drucker macht laute Geräusche und zeigt einen Servicefehler."
+  ],
+  "diagnostics": [
+   {
+    "id": "display",
+    "label": "Druckerdisplay ablesen",
+    "mode": "onsite",
+    "result": "{printer_status}",
+    "minutes": 1
+   },
+   {
+    "id": "restart",
+    "label": "Drucker aus- und einschalten",
+    "mode": "onsite",
+    "result": "Fehler C6000 bleibt nach Neustart bestehen.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "hw",
+    "label": "Hardwaredefekt am Drucker",
+    "correct": true
+   },
+   {
+    "id": "jam",
+    "label": "Papierstau",
+    "correct": false
+   },
+   {
+    "id": "driver",
+    "label": "Treiberproblem",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "replace",
+    "label": "Drucker durch Ersatzgerät austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 5,
+    "item": "printer",
+    "effect": "printer_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "clear",
+    "label": "Papierstau suchen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 50,
+  "money": 15,
+  "setup": [
+   {
+    "type": "printer_issue",
+    "issue": "hw_defect"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "mail_send",
+  "title": "E-Mails gehen nicht raus",
+  "category": "Email",
+  "priority": [
+   "CRITICAL",
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 3,
+  "target": "server",
+  "descriptions": [
+   "Meine Mails bleiben im Postausgang hängen! Kunden warten auf Angebote.",
+   "Seit einer Stunde kommen keine externen Mails mehr an."
+  ],
+  "diagnostics": [
+   {
+    "id": "queue",
+    "label": "Mailserver-Status prüfen",
+    "mode": "remote",
+    "result": "{service_status}",
+    "minutes": 1
+   },
+   {
+    "id": "logs",
+    "label": "Server-Logs MAIL01 prüfen",
+    "mode": "remote",
+    "result": "MAIL01: postfix master process terminated (signal 11).",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "smtp",
+    "label": "SMTP-Dienst auf MAIL01 gestoppt",
+    "correct": true
+   },
+   {
+    "id": "client",
+    "label": "Outlook-Profil defekt",
+    "correct": false
+   },
+   {
+    "id": "fw",
+    "label": "Firewall blockiert Port 25",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "restart",
+    "label": "SMTP-Dienst auf MAIL01 starten (Server Manager)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "service_running"
+    }
+   },
+   {
+    "id": "profile",
+    "label": "Outlook-Profil neu anlegen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_mail_server",
+  "xp": 60,
+  "money": 25,
+  "setup": [
+   {
+    "type": "service_stop"
+   }
+  ],
+  "context": {
+   "server": "MAIL01",
+   "service": "SMTP"
+  },
+  "unique": false
+ },
+ {
+  "id": "mailbox_full",
+  "title": "Postfach voll",
+  "category": "Email",
+  "priority": [
+   "LOW"
+  ],
+  "min_level": 1,
+  "weight": 4,
+  "target": "employee_pc",
+  "descriptions": [
+   "Ich bekomme ständig 'Ihr Postfach ist voll'. Ich kann keine Mails mehr senden.",
+   "Outlook: Postfachgrenze erreicht!"
+  ],
+  "diagnostics": [
+   {
+    "id": "size",
+    "label": "Postfachgröße prüfen",
+    "mode": "remote",
+    "result": "Postfach: 49,8 GB von 50 GB. Größter Ordner: 'Gesendete Elemente' (31 GB).",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "quota",
+    "label": "Postfachkontingent erreicht",
+    "correct": true
+   },
+   {
+    "id": "server",
+    "label": "Mailserver defekt",
+    "correct": false
+   },
+   {
+    "id": "phish",
+    "label": "Phishing-Mail",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "archive",
+    "label": "Online-Archiv aktivieren und Archivierungsrichtlinie einrichten",
+    "mode": "remote",
+    "correct": true,
+    "minutes": 2,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "delete",
+    "label": "Alle alten Mails ungefragt löschen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Datenverlust! Ohne Rücksprache niemals Mails löschen.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_outlook",
+  "xp": 25,
+  "money": 10,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "share_offline",
+  "title": "Netzlaufwerk nicht erreichbar",
+  "category": "Server",
+  "priority": [
+   "CRITICAL",
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 3,
+  "target": "server",
+  "descriptions": [
+   "Das Netzlaufwerk ist weg! Niemand in der Abteilung kommt an die Dateien.",
+   "Laufwerk S: zeigt ein rotes Kreuz - 'Netzwerkpfad nicht gefunden'."
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "File Server anpingen",
+    "mode": "remote",
+    "result": "{ping_server}",
+    "minutes": 1
+   },
+   {
+    "id": "service",
+    "label": "Dienststatus auf FS01 prüfen",
+    "mode": "remote",
+    "result": "{service_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "smb",
+    "label": "SMB-Dienst auf FS01 gestoppt",
+    "correct": true
+   },
+   {
+    "id": "perm",
+    "label": "Fehlende Berechtigung",
+    "correct": false
+   },
+   {
+    "id": "cable",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "start",
+    "label": "SMB-Dienst auf FS01 starten (Server Manager)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "service_running"
+    }
+   },
+   {
+    "id": "perm",
+    "label": "Benutzer zu FS-Public-R hinzufügen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_file_server",
+  "xp": 55,
+  "money": 25,
+  "setup": [
+   {
+    "type": "service_stop"
+   }
+  ],
+  "context": {
+   "server": "FS01",
+   "service": "SMB"
+  },
+  "unique": false
+ },
+ {
+  "id": "disk_full",
+  "title": "Dateien können nicht gespeichert werden",
+  "category": "Server",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 3,
+  "target": "server",
+  "descriptions": [
+   "Beim Speichern auf dem Netzlaufwerk kommt 'Nicht genügend Speicherplatz'.",
+   "Wir können keine Dateien mehr ablegen - Laufwerk voll!"
+  ],
+  "diagnostics": [
+   {
+    "id": "status",
+    "label": "Serverstatus FS01 prüfen",
+    "mode": "remote",
+    "result": "{server_status}",
+    "minutes": 1
+   },
+   {
+    "id": "tree",
+    "label": "Größte Ordner analysieren",
+    "mode": "remote",
+    "result": "D:\\Logs\\Debug: 380 GB Protokolldateien in 2 Tagen gewachsen.",
+    "minutes": 2
+   }
+  ],
+  "causes": [
+   {
+    "id": "logs",
+    "label": "Protokolldateien füllen den Datenträger",
+    "correct": true
+   },
+   {
+    "id": "users",
+    "label": "Zu viele Benutzerdateien",
+    "correct": false
+   },
+   {
+    "id": "virus",
+    "label": "Malware",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "cleanup",
+    "label": "Datenträger auf FS01 bereinigen (Server Manager)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "server_disk_ok",
+     "max": 85
+    }
+   },
+   {
+    "id": "delete",
+    "label": "Abteilungsordner löschen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Datenverlust! Niemals Nutzerdaten löschen.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_server_disk",
+  "xp": 55,
+  "money": 25,
+  "setup": [
+   {
+    "type": "server_issue",
+    "issue": "disk_filling",
+    "fill": 0.93
+   }
+  ],
+  "context": {
+   "server": "FS01"
+  },
+  "unique": false
+ },
+ {
+  "id": "file_restore",
+  "title": "Wichtige Datei gelöscht",
+  "category": "Server",
+  "priority": [
+   "HIGH",
+   "MEDIUM"
+  ],
+  "min_level": 3,
+  "weight": 4,
+  "target": "server",
+  "descriptions": [
+   "Ich habe aus Versehen die Datei '{file}' auf dem Netzlaufwerk gelöscht. Bitte wiederherstellen!!",
+   "Datei '{file}' ist weg - war gestern noch da. Gibt es ein Backup?"
+  ],
+  "diagnostics": [
+   {
+    "id": "recycle",
+    "label": "Papierkorb/Schattenkopien prüfen",
+    "mode": "remote",
+    "result": "Keine Schattenkopie vorhanden (Schattenkopien seit Update deaktiviert).",
+    "minutes": 1
+   },
+   {
+    "id": "backup",
+    "label": "Backup-Status FS01 prüfen",
+    "mode": "remote",
+    "result": "{backup_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "deleted",
+    "label": "Datei versehentlich gelöscht",
+    "correct": true
+   },
+   {
+    "id": "perm",
+    "label": "Berechtigung entzogen",
+    "correct": false
+   },
+   {
+    "id": "ransom",
+    "label": "Ransomware",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "restore",
+    "label": "Datei im Backup Manager wiederherstellen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "file_restored"
+    }
+   },
+   {
+    "id": "recover",
+    "label": "Datenrettungstool vom Internet laden",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Unbekannte Tools sind ein Sicherheitsrisiko und haben nichts gefunden.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_backup",
+  "xp": 60,
+  "money": 25,
+  "setup": [
+   {
+    "type": "restore_request"
+   }
+  ],
+  "context": {
+   "server": "FS01"
+  },
+  "unique": false
+ },
+ {
+  "id": "meeting_display",
+  "title": "Meetingraum: Bildschirm zeigt nichts",
+  "category": "Hardware",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 3,
+  "target": "display",
+  "descriptions": [
+   "In 15 Minuten haben wir Kundenbesuch und der Bildschirm im Meetingraum zeigt 'Kein Signal'!",
+   "Präsentation im Meetingraum geht nicht, das Display bleibt schwarz."
+  ],
+  "diagnostics": [
+   {
+    "id": "input",
+    "label": "Eingangsquelle am Display prüfen",
+    "mode": "onsite",
+    "result": "Quelle steht korrekt auf HDMI 1. Weiterhin kein Signal.",
+    "minutes": 1
+   },
+   {
+    "id": "cable",
+    "label": "HDMI-Kabel prüfen",
+    "mode": "onsite",
+    "result": "Stecker des Tischanschlusskabels ist verbogen, Kabel innen gebrochen.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "cable",
+    "label": "Defektes Anschlusskabel",
+    "correct": true
+   },
+   {
+    "id": "display",
+    "label": "Display defekt",
+    "correct": false
+   },
+   {
+    "id": "laptop",
+    "label": "Laptop des Kunden defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "cable",
+    "label": "Anschlusskabel austauschen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 1,
+    "item": "cable",
+    "effect": "display_fix",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "defect_parts"
+   },
+   {
+    "id": "restart",
+    "label": "Display neu starten",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_meeting",
+  "xp": 35,
+  "money": 15,
+  "setup": [
+   {
+    "type": "display_issue",
+    "issue": "no_signal"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "av_warning",
+  "title": "Virenwarnung auf dem PC",
+  "category": "Security",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 1,
+  "weight": 3,
+  "target": "employee_pc",
+  "descriptions": [
+   "Mein Virenscanner zeigt eine rote Warnung: 'Bedrohung gefunden'. Was soll ich tun?",
+   "Seltsame Pop-ups und eine Virenmeldung! Ich habe nichts angefasst."
+  ],
+  "diagnostics": [
+   {
+    "id": "av",
+    "label": "Virenschutz-Protokoll prüfen",
+    "mode": "remote",
+    "result": "Defender: Trojan:Win32/Agent erkannt in Downloads\\angebot.zip - Quarantäne fehlgeschlagen.",
+    "minutes": 1
+   },
+   {
+    "id": "ask",
+    "label": "Nutzer befragen",
+    "mode": "interview",
+    "result": "\"Ich habe eine ZIP-Datei aus einer Mail von einem Lieferanten geöffnet.\"",
+    "minutes": 1
+   },
+   {
+    "id": "net",
+    "label": "Netzwerkverbindungen prüfen",
+    "mode": "onsite",
+    "result": "Verbindung zu unbekannter IP 185.220.101.47:4444 aktiv.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "malware",
+    "label": "Malware-Infektion durch Mail-Anhang",
+    "correct": true
+   },
+   {
+    "id": "false",
+    "label": "Fehlalarm",
+    "correct": false
+   },
+   {
+    "id": "hw",
+    "label": "Hardwaredefekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "clean",
+    "label": "PC vom Netz trennen und vollständigen Virenscan mit Bereinigung durchführen",
+    "mode": "onsite",
+    "correct": true,
+    "minutes": 5,
+    "item": "",
+    "effect": "malware_clean",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   },
+   {
+    "id": "ignore",
+    "label": "Warnung ignorieren lassen",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Die Malware bleibt aktiv und kann sich ausbreiten!",
+    "returns": ""
+   },
+   {
+    "id": "reboot",
+    "label": "PC neu starten",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_malware",
+  "xp": 55,
+  "money": 20,
+  "setup": [
+   {
+    "type": "pc_malware"
+   }
+  ],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "phish_clicked",
+  "title": "Habe auf einen Link geklickt und Passwort eingegeben",
+  "category": "Security",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 1,
+  "weight": 0,
+  "target": "employee_pc",
+  "descriptions": [
+   "Oh nein... ich habe in einer Mail auf 'Konto bestätigen' geklickt und dort mein Passwort eingegeben. Die Seite sah komisch aus.",
+   "Ich glaube, ich bin auf eine Phishing-Mail reingefallen und habe meine Zugangsdaten eingegeben!"
+  ],
+  "diagnostics": [
+   {
+    "id": "ad_status",
+    "label": "AD-Kontostatus prüfen",
+    "mode": "remote",
+    "result": "{ad_status}",
+    "minutes": 1
+   },
+   {
+    "id": "signin",
+    "label": "Anmeldeprotokolle prüfen",
+    "mode": "remote",
+    "result": "Erfolgreiche Anmeldung {username} von 185.220.101.47 (Ausland) vor 12 Minuten.",
+    "minutes": 1
+   },
+   {
+    "id": "ask",
+    "label": "Nutzer befragen",
+    "mode": "interview",
+    "result": "\"Die Seite sah aus wie unser Office-Login, aber die Adresse war komisch.\"",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "phish",
+    "label": "Zugangsdaten durch Phishing kompromittiert",
+    "correct": true
+   },
+   {
+    "id": "false",
+    "label": "Kein Problem, Seite war harmlos",
+    "correct": false
+   },
+   {
+    "id": "malware",
+    "label": "Virus auf dem PC",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "reset",
+    "label": "Passwort sofort zurücksetzen (AD)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "ad_password_reset"
+    }
+   },
+   {
+    "id": "ignore",
+    "label": "Beruhigen: wird schon nichts passieren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 1,
+    "item": "",
+    "effect": "none",
+    "fail": "Fahrlässig! Der Angreifer kann das Konto weiter nutzen.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_phishing",
+  "xp": 60,
+  "money": 20,
+  "setup": [],
+  "context": {},
+  "unique": false
+ },
+ {
+  "id": "backup_failed",
+  "title": "Backup-Warnung: Sicherung fehlgeschlagen",
+  "category": "Server",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 3,
+  "weight": 0,
+  "target": "server",
+  "descriptions": [
+   "Monitoring: Die nächtliche Sicherung von {server} ist fehlgeschlagen. Bitte prüfen."
+  ],
+  "diagnostics": [
+   {
+    "id": "job",
+    "label": "Backup-Job-Protokoll prüfen",
+    "mode": "remote",
+    "result": "{backup_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "backup",
+    "label": "Backup-Job fehlerhaft - Ursache laut Protokoll beheben",
+    "correct": true
+   },
+   {
+    "id": "ignore",
+    "label": "Einmaliger Fehler, ignorieren",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "fix",
+    "label": "Fehlerursache im Backup Manager beheben und Sicherung erneut ausführen",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "backup_ok"
+    }
+   }
+  ],
+  "kb": "kb_backup",
+  "xp": 50,
+  "money": 20,
+  "setup": [],
+  "context": {
+   "reporter": "zimmermann"
+  },
+  "unique": false
+ },
+ {
+  "id": "server_offline",
+  "title": "Server nicht erreichbar",
+  "category": "Server",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "server",
+  "descriptions": [
+   "Monitoring: {server} antwortet nicht mehr. Abhängige Dienste sind betroffen!"
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Server anpingen",
+    "mode": "remote",
+    "result": "{ping_server}",
+    "minutes": 1
+   },
+   {
+    "id": "status",
+    "label": "Serverstatus prüfen",
+    "mode": "remote",
+    "result": "{server_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "down",
+    "label": "Server ausgefallen - Ursache beheben und starten",
+    "correct": true
+   },
+   {
+    "id": "client",
+    "label": "Clientproblem",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "start",
+    "label": "Server wieder in Betrieb nehmen (Server Manager / Serverraum)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "server_online"
+    }
+   }
+  ],
+  "kb": "kb_server_outage",
+  "xp": 65,
+  "money": 30,
+  "setup": [],
+  "context": {
+   "reporter": "zimmermann"
+  },
+  "unique": false
+ },
+ {
+  "id": "overheat",
+  "title": "Serverraum überhitzt",
+  "category": "Server",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "server",
+  "descriptions": [
+   "Monitoring: Temperaturalarm im Serverraum! Mehrere Server über 40 °C."
+  ],
+  "diagnostics": [
+   {
+    "id": "temp",
+    "label": "Temperaturen prüfen",
+    "mode": "remote",
+    "result": "{server_status}",
+    "minutes": 1
+   },
+   {
+    "id": "ac",
+    "label": "Klimaanlage vor Ort prüfen",
+    "mode": "onsite",
+    "result": "Klimaanlage AC-1 zeigt Fehler E4 (Kompressor-Störung).",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "ac",
+    "label": "Klimaanlage ausgefallen",
+    "correct": true
+   },
+   {
+    "id": "load",
+    "label": "Zu hohe CPU-Last",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "ac",
+    "label": "Klimaanlage im Serverraum zurücksetzen (vor Ort)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "cooling_ok"
+    }
+   }
+  ],
+  "kb": "kb_server_outage",
+  "xp": 60,
+  "money": 25,
+  "setup": [],
+  "context": {
+   "reporter": "zimmermann"
+  },
+  "unique": false
+ },
+ {
+  "id": "print_server",
+  "title": "Niemand kann drucken",
+  "category": "Printer",
+  "priority": [
+   "HIGH"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "server",
+  "descriptions": [
+   "Seit einer halben Stunde druckt in der ganzen Firma nichts mehr!",
+   "Alle Drucker zeigen 'Offline' auf den PCs."
+  ],
+  "diagnostics": [
+   {
+    "id": "ping",
+    "label": "Print Server anpingen",
+    "mode": "remote",
+    "result": "{ping_server}",
+    "minutes": 1
+   },
+   {
+    "id": "service",
+    "label": "Druckwarteschlange auf PRT01 prüfen",
+    "mode": "remote",
+    "result": "{service_status}",
+    "minutes": 1
+   },
+   {
+    "id": "printer",
+    "label": "Abteilungsdrucker prüfen",
+    "mode": "onsite",
+    "result": "Drucker selbst meldet 'Bereit' - es kommen keine Aufträge an.",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "spooler",
+    "label": "Druckwarteschlangen-Dienst auf PRT01 abgestürzt",
+    "correct": true
+   },
+   {
+    "id": "toner",
+    "label": "Toner leer",
+    "correct": false
+   },
+   {
+    "id": "network",
+    "label": "Netzwerkkabel defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "restart",
+    "label": "Dienst 'Druckwarteschlange' auf PRT01 neu starten",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "service_running"
+    }
+   },
+   {
+    "id": "toner",
+    "label": "Toner an allen Druckern tauschen",
+    "mode": "onsite",
+    "correct": false,
+    "minutes": 3,
+    "item": "toner",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_printer",
+  "xp": 55,
+  "money": 20,
+  "setup": [],
+  "context": {
+   "server": "PRT01",
+   "service": "Druckwarteschlange"
+  },
+  "unique": false
+ },
+ {
+  "id": "dns_down",
+  "title": "Webseiten und Server nicht erreichbar",
+  "category": "Network",
+  "priority": [
+   "CRITICAL"
+  ],
+  "min_level": 2,
+  "weight": 0,
+  "target": "server",
+  "descriptions": [
+   "Keine Webseite lädt, aber per IP-Adresse geht es?! Intranet ist auch weg.",
+   "Fehler 'DNS_PROBE_FINISHED_NXDOMAIN' bei allen Kollegen."
+  ],
+  "diagnostics": [
+   {
+    "id": "nslookup",
+    "label": "Namensauflösung testen (nslookup)",
+    "mode": "remote",
+    "result": "nslookup intranet.nordwind-logistik.de: Zeitüberschreitung - DNS-Server 10.0.10.10 antwortet nicht.",
+    "minutes": 1
+   },
+   {
+    "id": "pingip",
+    "label": "Ping per IP-Adresse",
+    "mode": "remote",
+    "result": "{ping_external}",
+    "minutes": 1
+   },
+   {
+    "id": "service",
+    "label": "DNS-Dienst auf DC01 prüfen",
+    "mode": "remote",
+    "result": "{service_status}",
+    "minutes": 1
+   }
+  ],
+  "causes": [
+   {
+    "id": "dns",
+    "label": "DNS-Dienst auf dem Domain Controller ausgefallen",
+    "correct": true
+   },
+   {
+    "id": "internet",
+    "label": "Internetleitung gestört",
+    "correct": false
+   },
+   {
+    "id": "browser",
+    "label": "Browser-Cache defekt",
+    "correct": false
+   }
+  ],
+  "solutions": [
+   {
+    "id": "restart",
+    "label": "DNS-Dienst auf DC01 starten (Server Manager)",
+    "mode": "system",
+    "correct": true,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": "",
+    "check": {
+     "type": "service_running"
+    }
+   },
+   {
+    "id": "cache",
+    "label": "Browser-Cache bei allen Nutzern leeren",
+    "mode": "remote",
+    "correct": false,
+    "minutes": 3,
+    "item": "",
+    "effect": "none",
+    "fail": "Das hat das Problem nicht behoben.",
+    "returns": ""
+   }
+  ],
+  "kb": "kb_internet",
+  "xp": 60,
+  "money": 25,
+  "setup": [],
+  "context": {
+   "server": "DC01",
+   "service": "DNS"
+  },
+  "unique": false
+ }
+]

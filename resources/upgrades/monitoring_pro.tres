@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = "monitoring_pro"
+display_name = "Monitoring Pro"
+description = "Frühwarnungen bei CPU/RAM/Disk-Problemen bevor Nutzer betroffen sind."
+price = 1000
+min_level = 2
+category = "infrastructure"

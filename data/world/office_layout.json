@@ -1,0 +1,1816 @@
+{
+ "width": 88,
+ "height": 59,
+ "margin": 4,
+ "building": [
+  4,
+  4,
+  80,
+  51
+ ],
+ "player_spawn": [
+  51,
+  51
+ ],
+ "npc_spawn": [
+  51,
+  52
+ ],
+ "rooms": [
+  {
+   "id": "mgmt",
+   "name": "Geschäftsführung",
+   "rect": [
+    5,
+    5,
+    14,
+    14
+   ],
+   "floor": "carpet_red",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "management"
+  },
+  {
+   "id": "accounting",
+   "name": "Buchhaltung",
+   "rect": [
+    20,
+    5,
+    16,
+    14
+   ],
+   "floor": "carpet_beige",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "accounting"
+  },
+  {
+   "id": "hr",
+   "name": "Personalabteilung",
+   "rect": [
+    37,
+    5,
+    12,
+    14
+   ],
+   "floor": "carpet_green",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "hr"
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing",
+   "rect": [
+    50,
+    5,
+    16,
+    14
+   ],
+   "floor": "wood",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "marketing"
+  },
+  {
+   "id": "sales",
+   "name": "Vertrieb",
+   "rect": [
+    67,
+    5,
+    16,
+    14
+   ],
+   "floor": "carpet_blue",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "sales"
+  },
+  {
+   "id": "corridor_n",
+   "name": "Flur Nord",
+   "rect": [
+    5,
+    20,
+    78,
+    3
+   ],
+   "floor": "stone",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "it",
+   "name": "IT-Abteilung",
+   "rect": [
+    5,
+    24,
+    24,
+    12
+   ],
+   "floor": "carpet_gray",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "it"
+  },
+  {
+   "id": "hw_storage",
+   "name": "Hardwarelager",
+   "rect": [
+    30,
+    24,
+    11,
+    12
+   ],
+   "floor": "concrete",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "corridor_v",
+   "name": "Flur",
+   "rect": [
+    42,
+    23,
+    3,
+    14
+   ],
+   "floor": "stone",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "dev",
+   "name": "Entwicklung",
+   "rect": [
+    46,
+    24,
+    20,
+    12
+   ],
+   "floor": "wood",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "development"
+  },
+  {
+   "id": "meeting",
+   "name": "Meetingraum",
+   "rect": [
+    67,
+    24,
+    8,
+    12
+   ],
+   "floor": "carpet_beige",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "lager",
+   "name": "Lager",
+   "rect": [
+    76,
+    24,
+    7,
+    12
+   ],
+   "floor": "concrete",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "corridor_s",
+   "name": "Flur Süd",
+   "rect": [
+    5,
+    37,
+    78,
+    3
+   ],
+   "floor": "stone",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "server",
+   "name": "Serverraum",
+   "rect": [
+    5,
+    41,
+    12,
+    13
+   ],
+   "floor": "server",
+   "wall_style": "tech",
+   "unlock_level": 2,
+   "ambient": "dark",
+   "department": ""
+  },
+  {
+   "id": "backup",
+   "name": "Backup-Raum",
+   "rect": [
+    18,
+    41,
+    7,
+    13
+   ],
+   "floor": "server",
+   "wall_style": "tech",
+   "unlock_level": 3,
+   "ambient": "dark",
+   "department": ""
+  },
+  {
+   "id": "network",
+   "name": "Netzwerkraum",
+   "rect": [
+    26,
+    41,
+    7,
+    13
+   ],
+   "floor": "server",
+   "wall_style": "tech",
+   "unlock_level": 2,
+   "ambient": "dark",
+   "department": ""
+  },
+  {
+   "id": "soc",
+   "name": "Security Operations Center",
+   "rect": [
+    34,
+    41,
+    10,
+    13
+   ],
+   "floor": "soc",
+   "wall_style": "tech",
+   "unlock_level": 4,
+   "ambient": "dark",
+   "department": ""
+  },
+  {
+   "id": "reception",
+   "name": "Empfang",
+   "rect": [
+    45,
+    41,
+    13,
+    13
+   ],
+   "floor": "stone",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": "reception"
+  },
+  {
+   "id": "break",
+   "name": "Pausenraum",
+   "rect": [
+    59,
+    41,
+    11,
+    13
+   ],
+   "floor": "wood",
+   "wall_style": "office",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  },
+  {
+   "id": "toilets",
+   "name": "Toiletten",
+   "rect": [
+    71,
+    41,
+    12,
+    13
+   ],
+   "floor": "tile",
+   "wall_style": "tile",
+   "unlock_level": 1,
+   "ambient": "office",
+   "department": ""
+  }
+ ],
+ "doors": [
+  {
+   "id": "door_mgmt",
+   "room": "mgmt",
+   "x": 11,
+   "y": 19,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_accounting",
+   "room": "accounting",
+   "x": 27,
+   "y": 19,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_hr",
+   "room": "hr",
+   "x": 42,
+   "y": 19,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_marketing",
+   "room": "marketing",
+   "x": 57,
+   "y": 19,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_sales",
+   "room": "sales",
+   "x": 74,
+   "y": 19,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_it_n",
+   "room": "it",
+   "x": 16,
+   "y": 23,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_it_s",
+   "room": "it",
+   "x": 10,
+   "y": 36,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_hw",
+   "room": "hw_storage",
+   "x": 34,
+   "y": 23,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_dev",
+   "room": "dev",
+   "x": 54,
+   "y": 23,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_meeting",
+   "room": "meeting",
+   "x": 70,
+   "y": 23,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_lager",
+   "room": "lager",
+   "x": 79,
+   "y": 23,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_server",
+   "room": "server",
+   "x": 10,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 2,
+   "kind": "door"
+  },
+  {
+   "id": "door_backup",
+   "room": "backup",
+   "x": 21,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 3,
+   "kind": "door"
+  },
+  {
+   "id": "door_network",
+   "room": "network",
+   "x": 29,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 2,
+   "kind": "door"
+  },
+  {
+   "id": "door_soc",
+   "room": "soc",
+   "x": 38,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 4,
+   "kind": "door"
+  },
+  {
+   "id": "door_break",
+   "room": "break",
+   "x": 63,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "door_toilets",
+   "room": "toilets",
+   "x": 76,
+   "y": 40,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "door"
+  },
+  {
+   "id": "open_44_36",
+   "room": "",
+   "x": 48,
+   "y": 40,
+   "w": 7,
+   "unlock_level": 1,
+   "kind": "opening"
+  },
+  {
+   "id": "exit",
+   "room": "outside",
+   "x": 50,
+   "y": 54,
+   "w": 2,
+   "unlock_level": 1,
+   "kind": "exit"
+  }
+ ],
+ "objects": [
+  {
+   "type": "bookshelf",
+   "x": 5,
+   "y": 5,
+   "room": "mgmt"
+  },
+  {
+   "type": "bookshelf",
+   "x": 15,
+   "y": 5,
+   "room": "mgmt"
+  },
+  {
+   "type": "picture",
+   "x": 10,
+   "y": 5,
+   "room": "mgmt"
+  },
+  {
+   "type": "workstation",
+   "x": 8,
+   "y": 9,
+   "owner": "brandt",
+   "hostname": "PC-MGT-01",
+   "style": "exec",
+   "room": "mgmt",
+   "seat": [
+    8,
+    10
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 14,
+   "y": 13,
+   "owner": "feld",
+   "hostname": "PC-MGT-02",
+   "style": "wood",
+   "room": "mgmt",
+   "seat": [
+    14,
+    14
+   ]
+  },
+  {
+   "type": "couch",
+   "x": 6,
+   "y": 15,
+   "room": "mgmt"
+  },
+  {
+   "type": "table_small",
+   "x": 8,
+   "y": 15,
+   "room": "mgmt"
+  },
+  {
+   "type": "plant_big",
+   "x": 18,
+   "y": 5,
+   "room": "mgmt"
+  },
+  {
+   "type": "plant_big",
+   "x": 5,
+   "y": 18,
+   "room": "mgmt"
+  },
+  {
+   "type": "cabinet",
+   "x": 17,
+   "y": 5,
+   "room": "mgmt"
+  },
+  {
+   "type": "floor_lamp",
+   "x": 18,
+   "y": 17,
+   "room": "mgmt"
+  },
+  {
+   "type": "access_point",
+   "x": 12,
+   "y": 5,
+   "device": "AP-NORD",
+   "room": "mgmt"
+  },
+  {
+   "type": "cabinet",
+   "x": 20,
+   "y": 5,
+   "room": "accounting"
+  },
+  {
+   "type": "cabinet",
+   "x": 21,
+   "y": 5,
+   "room": "accounting"
+  },
+  {
+   "type": "cabinet",
+   "x": 35,
+   "y": 5,
+   "room": "accounting"
+  },
+  {
+   "type": "wall_clock",
+   "x": 28,
+   "y": 5,
+   "room": "accounting"
+  },
+  {
+   "type": "workstation",
+   "x": 22,
+   "y": 8,
+   "owner": "wagner",
+   "hostname": "PC-ACC-01",
+   "style": "wood",
+   "room": "accounting",
+   "seat": [
+    22,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 27,
+   "y": 8,
+   "owner": "keller",
+   "hostname": "PC-ACC-02",
+   "style": "wood",
+   "room": "accounting",
+   "seat": [
+    27,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 32,
+   "y": 8,
+   "owner": "demir",
+   "hostname": "PC-ACC-03",
+   "style": "wood",
+   "room": "accounting",
+   "seat": [
+    32,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 22,
+   "y": 13,
+   "owner": "",
+   "hostname": "PC-ACC-04",
+   "style": "wood",
+   "room": "accounting",
+   "seat": [
+    22,
+    14
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 34,
+   "y": 15,
+   "printer": "PR-ACC",
+   "room": "accounting"
+  },
+  {
+   "type": "plant_small",
+   "x": 20,
+   "y": 18,
+   "room": "accounting"
+  },
+  {
+   "type": "water_cooler",
+   "x": 30,
+   "y": 15,
+   "room": "accounting"
+  },
+  {
+   "type": "shredder",
+   "x": 35,
+   "y": 18,
+   "room": "accounting"
+  },
+  {
+   "type": "cabinet",
+   "x": 37,
+   "y": 5,
+   "room": "hr"
+  },
+  {
+   "type": "cabinet",
+   "x": 38,
+   "y": 5,
+   "room": "hr"
+  },
+  {
+   "type": "corkboard",
+   "x": 42,
+   "y": 5,
+   "room": "hr"
+  },
+  {
+   "type": "workstation",
+   "x": 39,
+   "y": 8,
+   "owner": "krueger",
+   "hostname": "PC-HR-01",
+   "style": "wood",
+   "room": "hr",
+   "seat": [
+    39,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 44,
+   "y": 8,
+   "owner": "hoffmann",
+   "hostname": "PC-HR-02",
+   "style": "wood",
+   "room": "hr",
+   "seat": [
+    44,
+    9
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 48,
+   "y": 15,
+   "printer": "PR-HR",
+   "room": "hr"
+  },
+  {
+   "type": "plant_big",
+   "x": 48,
+   "y": 5,
+   "room": "hr"
+  },
+  {
+   "type": "armchair",
+   "x": 38,
+   "y": 15,
+   "room": "hr"
+  },
+  {
+   "type": "table_small",
+   "x": 39,
+   "y": 15,
+   "room": "hr"
+  },
+  {
+   "type": "whiteboard",
+   "x": 54,
+   "y": 5,
+   "room": "marketing"
+  },
+  {
+   "type": "workstation",
+   "x": 52,
+   "y": 8,
+   "owner": "schulz",
+   "hostname": "PC-MKT-01",
+   "style": "white",
+   "room": "marketing",
+   "seat": [
+    52,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 57,
+   "y": 8,
+   "owner": "braun",
+   "hostname": "PC-MKT-02",
+   "style": "white",
+   "room": "marketing",
+   "seat": [
+    57,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 62,
+   "y": 8,
+   "owner": "vogel",
+   "hostname": "PC-MKT-03",
+   "style": "white",
+   "room": "marketing",
+   "seat": [
+    62,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 52,
+   "y": 13,
+   "owner": "",
+   "hostname": "PC-MKT-04",
+   "style": "white",
+   "room": "marketing",
+   "seat": [
+    52,
+    14
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 65,
+   "y": 15,
+   "printer": "PR-MKT",
+   "room": "marketing"
+  },
+  {
+   "type": "couch",
+   "x": 61,
+   "y": 16,
+   "room": "marketing"
+  },
+  {
+   "type": "plant_big",
+   "x": 50,
+   "y": 18,
+   "room": "marketing"
+  },
+  {
+   "type": "plant_small",
+   "x": 65,
+   "y": 5,
+   "room": "marketing"
+  },
+  {
+   "type": "beanbag",
+   "x": 60,
+   "y": 13,
+   "room": "marketing"
+  },
+  {
+   "type": "corkboard",
+   "x": 71,
+   "y": 5,
+   "room": "sales"
+  },
+  {
+   "type": "workstation",
+   "x": 69,
+   "y": 8,
+   "owner": "meier",
+   "hostname": "PC-SAL-01",
+   "style": "wood",
+   "room": "sales",
+   "seat": [
+    69,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 74,
+   "y": 8,
+   "owner": "richter",
+   "hostname": "PC-SAL-02",
+   "style": "wood",
+   "room": "sales",
+   "seat": [
+    74,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 79,
+   "y": 8,
+   "owner": "wolf",
+   "hostname": "PC-SAL-03",
+   "style": "wood",
+   "room": "sales",
+   "seat": [
+    79,
+    9
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 69,
+   "y": 13,
+   "owner": "lange",
+   "hostname": "PC-SAL-04",
+   "style": "wood",
+   "room": "sales",
+   "seat": [
+    69,
+    14
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 74,
+   "y": 13,
+   "owner": "",
+   "hostname": "PC-SAL-05",
+   "style": "wood",
+   "room": "sales",
+   "seat": [
+    74,
+    14
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 82,
+   "y": 15,
+   "printer": "PR-SAL",
+   "room": "sales"
+  },
+  {
+   "type": "plant_big",
+   "x": 67,
+   "y": 5,
+   "room": "sales"
+  },
+  {
+   "type": "plant_small",
+   "x": 82,
+   "y": 5,
+   "room": "sales"
+  },
+  {
+   "type": "water_cooler",
+   "x": 80,
+   "y": 18,
+   "room": "sales"
+  },
+  {
+   "type": "plant_big",
+   "x": 5,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "plant_big",
+   "x": 82,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "extinguisher",
+   "x": 24,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "extinguisher",
+   "x": 64,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "water_cooler",
+   "x": 49,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "trash_bin",
+   "x": 50,
+   "y": 20,
+   "room": "corridor_n"
+  },
+  {
+   "type": "ticket_dashboard",
+   "x": 21,
+   "y": 24,
+   "room": "it"
+  },
+  {
+   "type": "whiteboard",
+   "x": 25,
+   "y": 24,
+   "room": "it"
+  },
+  {
+   "type": "access_point",
+   "x": 6,
+   "y": 24,
+   "device": "AP-MITTE",
+   "room": "it"
+  },
+  {
+   "type": "workstation",
+   "x": 7,
+   "y": 26,
+   "owner": "player",
+   "hostname": "PC-IT-01",
+   "style": "white",
+   "phone": true,
+   "dual": true,
+   "room": "it",
+   "seat": [
+    7,
+    27
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 12,
+   "y": 26,
+   "owner": "zimmermann",
+   "hostname": "PC-IT-02",
+   "style": "white",
+   "dual": true,
+   "room": "it",
+   "seat": [
+    12,
+    27
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 18,
+   "y": 26,
+   "owner": "koch",
+   "hostname": "PC-IT-03",
+   "style": "white",
+   "dual": true,
+   "room": "it",
+   "seat": [
+    18,
+    27
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 7,
+   "y": 31,
+   "owner": "",
+   "hostname": "PC-IT-04",
+   "style": "white",
+   "room": "it",
+   "seat": [
+    7,
+    32
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 12,
+   "y": 31,
+   "owner": "",
+   "hostname": "PC-IT-05",
+   "style": "white",
+   "room": "it",
+   "seat": [
+    12,
+    32
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 28,
+   "y": 26,
+   "printer": "PR-IT",
+   "room": "it"
+  },
+  {
+   "type": "table",
+   "x": 22,
+   "y": 30,
+   "room": "it"
+  },
+  {
+   "type": "armchair",
+   "x": 21,
+   "y": 30,
+   "room": "it"
+  },
+  {
+   "type": "armchair",
+   "x": 24,
+   "y": 30,
+   "room": "it"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 17,
+   "y": 34,
+   "room": "it"
+  },
+  {
+   "type": "coffee_machine",
+   "x": 28,
+   "y": 35,
+   "room": "it"
+  },
+  {
+   "type": "plant_big",
+   "x": 5,
+   "y": 35,
+   "room": "it"
+  },
+  {
+   "type": "ewaste_bin",
+   "x": 27,
+   "y": 35,
+   "room": "it"
+  },
+  {
+   "type": "shredder",
+   "x": 26,
+   "y": 35,
+   "room": "it"
+  },
+  {
+   "type": "cabinet",
+   "x": 5,
+   "y": 26,
+   "room": "it"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 30,
+   "y": 24,
+   "shelf": "hw_main",
+   "room": "hw_storage"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 37,
+   "y": 24,
+   "shelf": "hw_main",
+   "room": "hw_storage"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 30,
+   "y": 28,
+   "shelf": "hw_main",
+   "room": "hw_storage"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 30,
+   "y": 32,
+   "shelf": "hw_main",
+   "room": "hw_storage"
+  },
+  {
+   "type": "delivery_point",
+   "x": 37,
+   "y": 31,
+   "room": "hw_storage"
+  },
+  {
+   "type": "crate",
+   "x": 39,
+   "y": 34,
+   "room": "hw_storage"
+  },
+  {
+   "type": "crate",
+   "x": 40,
+   "y": 34,
+   "room": "hw_storage"
+  },
+  {
+   "type": "crate",
+   "x": 40,
+   "y": 33,
+   "room": "hw_storage"
+  },
+  {
+   "type": "box_small",
+   "x": 35,
+   "y": 28,
+   "room": "hw_storage"
+  },
+  {
+   "type": "whiteboard",
+   "x": 60,
+   "y": 24,
+   "room": "dev"
+  },
+  {
+   "type": "access_point",
+   "x": 47,
+   "y": 24,
+   "device": "AP-MITTE",
+   "room": "dev"
+  },
+  {
+   "type": "workstation",
+   "x": 48,
+   "y": 27,
+   "owner": "neumann",
+   "hostname": "PC-DEV-01",
+   "style": "white",
+   "dual": true,
+   "room": "dev",
+   "seat": [
+    48,
+    28
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 53,
+   "y": 27,
+   "owner": "chen",
+   "hostname": "PC-DEV-02",
+   "style": "white",
+   "dual": true,
+   "room": "dev",
+   "seat": [
+    53,
+    28
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 58,
+   "y": 27,
+   "owner": "schmitt",
+   "hostname": "PC-DEV-03",
+   "style": "white",
+   "dual": true,
+   "room": "dev",
+   "seat": [
+    58,
+    28
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 48,
+   "y": 32,
+   "owner": "popescu",
+   "hostname": "PC-DEV-04",
+   "style": "white",
+   "dual": true,
+   "room": "dev",
+   "seat": [
+    48,
+    33
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 53,
+   "y": 32,
+   "owner": "",
+   "hostname": "PC-DEV-05",
+   "style": "white",
+   "dual": true,
+   "room": "dev",
+   "seat": [
+    53,
+    33
+   ]
+  },
+  {
+   "type": "printer",
+   "x": 65,
+   "y": 26,
+   "printer": "PR-DEV",
+   "room": "dev"
+  },
+  {
+   "type": "beanbag",
+   "x": 62,
+   "y": 31,
+   "room": "dev"
+  },
+  {
+   "type": "beanbag",
+   "x": 64,
+   "y": 32,
+   "room": "dev"
+  },
+  {
+   "type": "plant_big",
+   "x": 46,
+   "y": 35,
+   "room": "dev"
+  },
+  {
+   "type": "plant_big",
+   "x": 65,
+   "y": 35,
+   "room": "dev"
+  },
+  {
+   "type": "couch",
+   "x": 59,
+   "y": 34,
+   "room": "dev"
+  },
+  {
+   "type": "meeting_display",
+   "x": 68,
+   "y": 24,
+   "display": "MR-DISPLAY",
+   "room": "meeting"
+  },
+  {
+   "type": "meeting_table",
+   "x": 69,
+   "y": 28,
+   "room": "meeting"
+  },
+  {
+   "type": "plant_big",
+   "x": 67,
+   "y": 35,
+   "room": "meeting"
+  },
+  {
+   "type": "plant_small",
+   "x": 74,
+   "y": 35,
+   "room": "meeting"
+  },
+  {
+   "type": "storage_shelf",
+   "x": 76,
+   "y": 26,
+   "room": "lager"
+  },
+  {
+   "type": "crate",
+   "x": 82,
+   "y": 26,
+   "room": "lager"
+  },
+  {
+   "type": "crate",
+   "x": 81,
+   "y": 26,
+   "room": "lager"
+  },
+  {
+   "type": "crate",
+   "x": 76,
+   "y": 30,
+   "room": "lager"
+  },
+  {
+   "type": "crate",
+   "x": 76,
+   "y": 31,
+   "room": "lager"
+  },
+  {
+   "type": "box_small",
+   "x": 80,
+   "y": 31,
+   "room": "lager"
+  },
+  {
+   "type": "ewaste_bin",
+   "x": 82,
+   "y": 35,
+   "room": "lager"
+  },
+  {
+   "type": "crate",
+   "x": 82,
+   "y": 29,
+   "room": "lager"
+  },
+  {
+   "type": "plant_big",
+   "x": 5,
+   "y": 37,
+   "room": "corridor_s"
+  },
+  {
+   "type": "plant_big",
+   "x": 82,
+   "y": 37,
+   "room": "corridor_s"
+  },
+  {
+   "type": "corkboard",
+   "x": 46,
+   "y": 37,
+   "notice": true,
+   "room": "corridor_s"
+  },
+  {
+   "type": "extinguisher",
+   "x": 18,
+   "y": 37,
+   "room": "corridor_s"
+  },
+  {
+   "type": "extinguisher",
+   "x": 68,
+   "y": 37,
+   "room": "corridor_s"
+  },
+  {
+   "type": "vending",
+   "x": 41,
+   "y": 37,
+   "room": "corridor_s"
+  },
+  {
+   "type": "server_rack",
+   "x": 6,
+   "y": 44,
+   "server": "DC01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 7,
+   "y": 44,
+   "server": "FS01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 8,
+   "y": 44,
+   "server": "DB01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 9,
+   "y": 44,
+   "server": "MAIL01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 12,
+   "y": 44,
+   "server": "WEB01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 13,
+   "y": 44,
+   "server": "APP01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 14,
+   "y": 44,
+   "server": "MON01",
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 15,
+   "y": 44,
+   "server": "PRT01",
+   "room": "server"
+  },
+  {
+   "type": "ac_unit",
+   "x": 16,
+   "y": 42,
+   "unit": "AC-1",
+   "room": "server"
+  },
+  {
+   "type": "ac_unit",
+   "x": 16,
+   "y": 48,
+   "unit": "AC-2",
+   "room": "server"
+  },
+  {
+   "type": "ups",
+   "x": 6,
+   "y": 50,
+   "room": "server"
+  },
+  {
+   "type": "ups",
+   "x": 7,
+   "y": 50,
+   "room": "server"
+  },
+  {
+   "type": "ups",
+   "x": 8,
+   "y": 50,
+   "room": "server"
+  },
+  {
+   "type": "crate",
+   "x": 14,
+   "y": 52,
+   "room": "server"
+  },
+  {
+   "type": "extinguisher",
+   "x": 6,
+   "y": 41,
+   "room": "server"
+  },
+  {
+   "type": "server_rack",
+   "x": 19,
+   "y": 44,
+   "server": "BKP01",
+   "room": "backup"
+  },
+  {
+   "type": "tape_library",
+   "x": 21,
+   "y": 44,
+   "room": "backup"
+  },
+  {
+   "type": "cabinet",
+   "x": 24,
+   "y": 48,
+   "room": "backup"
+  },
+  {
+   "type": "ups",
+   "x": 19,
+   "y": 50,
+   "room": "backup"
+  },
+  {
+   "type": "network_rack",
+   "x": 27,
+   "y": 44,
+   "device": "RT01",
+   "room": "network"
+  },
+  {
+   "type": "network_rack",
+   "x": 28,
+   "y": 44,
+   "device": "FW01",
+   "room": "network"
+  },
+  {
+   "type": "network_rack",
+   "x": 29,
+   "y": 44,
+   "device": "SW-CORE",
+   "room": "network"
+  },
+  {
+   "type": "network_rack",
+   "x": 27,
+   "y": 48,
+   "device": "SW-NORD",
+   "room": "network"
+  },
+  {
+   "type": "network_rack",
+   "x": 28,
+   "y": 48,
+   "device": "SW-MITTE",
+   "room": "network"
+  },
+  {
+   "type": "network_rack",
+   "x": 29,
+   "y": 48,
+   "device": "SW-SUED",
+   "room": "network"
+  },
+  {
+   "type": "ups",
+   "x": 32,
+   "y": 50,
+   "room": "network"
+  },
+  {
+   "type": "soc_wall",
+   "x": 34,
+   "y": 41,
+   "room": "soc"
+  },
+  {
+   "type": "soc_wall",
+   "x": 40,
+   "y": 41,
+   "room": "soc"
+  },
+  {
+   "type": "workstation",
+   "x": 35,
+   "y": 45,
+   "owner": "",
+   "hostname": "PC-SOC-01",
+   "style": "white",
+   "dual": true,
+   "soc": true,
+   "room": "soc",
+   "seat": [
+    35,
+    46
+   ]
+  },
+  {
+   "type": "workstation",
+   "x": 40,
+   "y": 45,
+   "owner": "",
+   "hostname": "PC-SOC-02",
+   "style": "white",
+   "dual": true,
+   "soc": true,
+   "room": "soc",
+   "seat": [
+    40,
+    46
+   ]
+  },
+  {
+   "type": "plant_small",
+   "x": 34,
+   "y": 53,
+   "room": "soc"
+  },
+  {
+   "type": "access_point",
+   "x": 42,
+   "y": 41,
+   "device": "AP-SUED",
+   "room": "soc"
+  },
+  {
+   "type": "workstation",
+   "x": 49,
+   "y": 45,
+   "owner": "schneider",
+   "hostname": "PC-REC-01",
+   "style": "reception",
+   "desk_w": 3,
+   "w": 3,
+   "room": "reception",
+   "seat": [
+    50,
+    46
+   ]
+  },
+  {
+   "type": "couch",
+   "x": 46,
+   "y": 50,
+   "room": "reception"
+  },
+  {
+   "type": "couch",
+   "x": 55,
+   "y": 50,
+   "room": "reception"
+  },
+  {
+   "type": "plant_big",
+   "x": 45,
+   "y": 41,
+   "room": "reception"
+  },
+  {
+   "type": "plant_big",
+   "x": 57,
+   "y": 41,
+   "room": "reception"
+  },
+  {
+   "type": "plant_small",
+   "x": 45,
+   "y": 53,
+   "room": "reception"
+  },
+  {
+   "type": "plant_small",
+   "x": 57,
+   "y": 53,
+   "room": "reception"
+  },
+  {
+   "type": "table_small",
+   "x": 48,
+   "y": 50,
+   "room": "reception"
+  },
+  {
+   "type": "picture",
+   "x": 46,
+   "y": 41,
+   "room": "reception"
+  },
+  {
+   "type": "kitchen_counter",
+   "x": 59,
+   "y": 41,
+   "room": "break"
+  },
+  {
+   "type": "coffee_machine",
+   "x": 62,
+   "y": 41,
+   "room": "break"
+  },
+  {
+   "type": "fridge",
+   "x": 65,
+   "y": 41,
+   "room": "break"
+  },
+  {
+   "type": "vending",
+   "x": 66,
+   "y": 41,
+   "room": "break"
+  },
+  {
+   "type": "water_cooler",
+   "x": 68,
+   "y": 41,
+   "room": "break"
+  },
+  {
+   "type": "table",
+   "x": 61,
+   "y": 46,
+   "room": "break"
+  },
+  {
+   "type": "table",
+   "x": 65,
+   "y": 46,
+   "room": "break"
+  },
+  {
+   "type": "couch",
+   "x": 61,
+   "y": 51,
+   "room": "break"
+  },
+  {
+   "type": "armchair",
+   "x": 64,
+   "y": 51,
+   "room": "break"
+  },
+  {
+   "type": "plant_big",
+   "x": 69,
+   "y": 53,
+   "room": "break"
+  },
+  {
+   "type": "trash_bin",
+   "x": 59,
+   "y": 46,
+   "room": "break"
+  },
+  {
+   "type": "toilet",
+   "x": 72,
+   "y": 42,
+   "room": "toilets"
+  },
+  {
+   "type": "toilet",
+   "x": 74,
+   "y": 42,
+   "room": "toilets"
+  },
+  {
+   "type": "toilet",
+   "x": 80,
+   "y": 42,
+   "room": "toilets"
+  },
+  {
+   "type": "toilet",
+   "x": 82,
+   "y": 42,
+   "room": "toilets"
+  },
+  {
+   "type": "sink",
+   "x": 72,
+   "y": 50,
+   "room": "toilets"
+  },
+  {
+   "type": "sink",
+   "x": 74,
+   "y": 50,
+   "room": "toilets"
+  },
+  {
+   "type": "sink",
+   "x": 80,
+   "y": 50,
+   "room": "toilets"
+  },
+  {
+   "type": "plant_small",
+   "x": 82,
+   "y": 53,
+   "room": "toilets"
+  }
+ ]
+}

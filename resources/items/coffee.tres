@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/icons/item_coffee.png" id="2_i"]
+
+[resource]
+script = ExtResource("1_s")
+id = "coffee"
+display_name = "Kaffee"
+description = "Frisch gebrüht. Macht dich 60 Minuten lang schneller."
+category = "consumable"
+price = 0
+stack_max = 10
+disposal = ""
+icon = ExtResource("2_i")

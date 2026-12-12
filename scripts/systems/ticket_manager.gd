@@ -26,6 +26,16 @@ var walkins: Array = []          # [{reporter, template, expires}]
 var _outage_minutes := {}
 var _alert_tickets := {}
 var _unique_done: Array = []
+## Game minute of the last new request (ticket, call or walk-in). Used to make
+## sure the player is never left without work for long.
+var _last_request_min := -1
+
+## Average game minutes between new requests at level 1 (0.75 game min = 1 s).
+const REQUEST_INTERVAL := 22.0
+## If the player's queue is empty, a new request arrives after at most this
+## many game minutes; with work in the queue after this many.
+const IDLE_GUARANTEE := 12
+const BUSY_GUARANTEE := 45
 
 
 func _ready() -> void:
@@ -47,6 +57,7 @@ func reset_state() -> void:
 	_outage_minutes.clear()
 	_alert_tickets.clear()
 	_unique_done.clear()
+	_last_request_min = -1
 
 
 # --------------------------------------------------------------------------
@@ -217,6 +228,7 @@ func create_ticket(template_id: String, reporter := "", source := "portal", extr
 	if tpl.get("unique", false):
 		_unique_done.append(template_id)
 	tickets.append(t)
+	_last_request_min = TimeManager.get_abs_minute()
 	GameManager.stat("tickets_created")
 	AudioManager.play("ticket", -3.0)
 	GameManager.notify("Neues Ticket %s [%s]: %s" % [t.number, t.priority, t.title], "ticket")
@@ -319,6 +331,7 @@ func start_phone_call() -> void:
 	if reporter == "":
 		return
 	pending_call = {"template": tpl_id, "reporter": reporter, "expires": TimeManager.get_abs_minute() + 8}
+	_last_request_min = TimeManager.get_abs_minute()
 	AudioManager.play("phone")
 	GameManager.notify("Das Telefon an deinem Arbeitsplatz klingelt! (%s)" % EmployeeManager.get_employee(reporter)["name"], "phone")
 	phone_ringing.emit(true)
@@ -356,6 +369,7 @@ func queue_walkin() -> void:
 		if w["reporter"] == reporter:
 			return
 	walkins.append({"reporter": reporter, "template": tpl_id, "expires": TimeManager.get_abs_minute() + 40})
+	_last_request_min = TimeManager.get_abs_minute()
 	walkin_changed.emit()
 
 
@@ -676,9 +690,22 @@ func _maybe_generate() -> void:
 			player_queue += 1
 	if player_queue >= 5 + lvl:
 		return
-	var rate := (1.0 / 70.0) * (1.0 + 0.08 * (lvl - 1))
+	var now := TimeManager.get_abs_minute()
+	if _last_request_min < 0:
+		# first minute of the day / after loading: start the clock, first
+		# request comes within a few minutes
+		_last_request_min = now - IDLE_GUARANTEE + 3
+	var waiting := now - _last_request_min
+	var guarantee := IDLE_GUARANTEE if player_queue == 0 else BUSY_GUARANTEE
+	if waiting >= guarantee and pending_call.is_empty() and walkins.is_empty():
+		if generate_random_ticket() == null:
+			start_phone_call()
+		if now - _last_request_min >= guarantee:
+			_last_request_min = now - guarantee + 5  # nothing possible: retry in 5 min
+		return
+	var rate := (1.0 / REQUEST_INTERVAL) * (1.0 + 0.08 * (lvl - 1))
 	if TimeManager.is_lunch():
-		rate *= 0.4
+		rate *= 0.5
 	var r := randf()
 	if r < rate * 0.65:
 		generate_random_ticket()
@@ -771,6 +798,10 @@ func _colleague_finish(t: Ticket) -> void:
 	tickets_changed.emit()
 
 
+func on_day_start(_day: int) -> void:
+	_last_request_min = -1
+
+
 func to_dict() -> Dictionary:
 	var arr := []
 	for t in tickets:
@@ -788,3 +819,4 @@ func from_dict(d: Dictionary) -> void:
 		w["expires"] = int(w["expires"])
 	_unique_done = d.get("unique", [])
 	pending_call = {}
+	_last_request_min = -1

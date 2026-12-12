@@ -2,21 +2,92 @@
 
 Dieses Game ist ein Projekt von HTL-Rennweg-Schülern!
 
-Ein 2D-Top-Down-Pixel-Art-Simulator für IT-Helpdesk und Cybersecurity, gebaut mit **Godot 4.3 / GDScript**.
-Du beginnst als Junior Helpdesk bei der (fiktiven) *Nordwind Logistik GmbH* und arbeitest dich bis zum Head of IT hoch:
-Tickets bearbeiten, Server am Laufen halten, Netzwerkausfälle beheben, Phishing erkennen und Sicherheitsvorfälle eindämmen.
+**IT SUPPORT: SYSTEM DOWN** ist ein 2D-Top-Down-Pixel-Art-Simulator rund um IT-Helpdesk und Cybersecurity.
+Du fängst als Junior Helpdesk bei der fiktiven *Nordwind Logistik GmbH* an. Drucker streiken, Passwörter sind vergessen, Server stürzen ab und irgendwer hat schon wieder auf den Phishing-Link geklickt. Dein Job: den Laden am Laufen halten und dich bis zum **Head of IT** hocharbeiten.
 
-Alle Sicherheitsmechaniken laufen vollständig in einer Simulation im Spiel. Es gibt keine echten Netzwerkzugriffe und keine externen Abhängigkeiten.
+Alle Sicherheitsmechaniken sind eine reine Simulation innerhalb des Spiels. Es gibt keine echten Angriffe und keine echten Netzwerkzugriffe.
 
-## Starten
+---
 
-1. Godot **4.3** (Standard-Build, kein .NET) installieren.
-2. Den Projektordner in Godot importieren (`project.godot`) und mit F5 starten.
-   Alternativ über die Kommandozeile: `godot --path .`
+## Das Spiel
 
-Die Auflösung ist 1920×1080 und skaliert (`canvas_items`/`expand`). Die UI-Skalierung lässt sich in den Einstellungen anpassen.
+### Das Büro
+Du bewegst dich frei durch ein komplettes Bürogebäude mit über 20 Räumen: Empfang, Geschäftsführung, Buchhaltung, Personalabteilung, Marketing, Vertrieb, Entwicklung, Meetingraum, Pausenraum, Lager, deine IT-Abteilung, das Hardwarelager und mehr.
+Mit steigendem Rang bekommst du Zugang zu **Serverraum**, **Netzwerkraum**, **Backup-Raum** und dem **Security Operations Center (SOC)**.
 
-## Steuerung (in den Einstellungen änderbar)
+Fast alles im Büro ist interaktiv: Arbeitsplätze, Drucker, Server-Racks, Switches, WLAN-Access-Points, Klimaanlage, USV, Bandlaufwerk, Lagerregale, Kaffeemaschine, Wasserspender, Snackautomat, Schwarzes Brett, Ticket-Dashboard, SOC-Videowand und Türen.
+
+### Die Kollegen
+Rund 20 Mitarbeiter mit Namen, Abteilung und eigenem Tagesablauf. Sie kommen morgens ins Büro, arbeiten am Platz, machen Pause und gehen am Abend nach Hause. Wenn ihr PC streikt, kommen sie auch mal persönlich zum Helpdesk. Du kannst sie ansprechen, zu ihrem Problem befragen und ihre Zufriedenheit mit der IT steigt oder sinkt, je nachdem wie gut du arbeitest.
+
+### Tickets – kein Problem löst sich mit einem Klick
+Probleme erreichen dich über das Self-Service-Portal, per Telefon, per E-Mail, über Monitoring-Alarme oder direkt am Helpdesk. Es gibt **45 verschiedene Ticket-Arten**, von „Maus geht nicht“ über volle Festplatten und gesperrte Konten bis zu Malware-Befall und Ransomware.
+
+Jedes Ticket durchläuft echte Arbeitsschritte:
+
+1. **Diagnose** aus der Ferne, **vor Ort** am Gerät oder durch **Befragung** des Mitarbeiters
+2. **Ursache** bestimmen und dokumentieren
+3. **Lösung** durchführen: per Fernwartung, vor Ort mit Ersatzteilen aus dem Lager oder direkt im System (z. B. Konto im Active Directory entsperren, Dienst neu starten, Port am Switch aktivieren)
+4. **Abschluss** mit Bewertung
+
+Falsche Lösungen oder falsch dokumentierte Ursachen kosten Qualität, XP, Geld und das Vertrauen der Kollegen. Jedes Ticket hat eine **SLA-Frist** und läuft sie ab, wird es teuer.
+
+### Dein Computer – ein eigenes Betriebssystem
+An deinem Arbeitsplatz startest du ein virtuelles Betriebssystem mit Fenstern, Taskleiste, Startmenü und Benachrichtigungen. Darauf laufen 10 Programme:
+
+| Programm | Wofür |
+|---|---|
+| **TicketDesk** | Tickets annehmen, diagnostizieren, lösen, dokumentieren |
+| **Mail Client** | Mails von Kollegen und Chef – und Phishing, das du erkennen und melden musst |
+| **Active Directory** | Benutzer entsperren, Passwörter zurücksetzen, Gruppen und Konten verwalten |
+| **Knowledge Base** | Über 30 Artikel mit Lösungswegen zu typischen Problemen |
+| **Asset Manager** | Hardware-Inventar, Bestellungen und Upgrades kaufen |
+| **Terminal** | `ping`, `ipconfig`, `tracert`, `nslookup`, `netstat`, `systemctl` und mehr im simulierten Netz |
+| **Server Manager** | Server und Dienste überwachen, neu starten, Ressourcen im Blick behalten |
+| **Network Monitor** | Netzwerktopologie, Switches, Ports und Verbindungen |
+| **Backup Manager** | Backups planen, prüfen und im Notfall wiederherstellen |
+| **Security Center** | Logs analysieren, Alarme untersuchen, Geräte isolieren, Vorfälle eindämmen |
+
+Welche Programme du nutzen darfst, hängt von deinem Rang ab.
+
+### Ereignisse
+Der Arbeitsalltag bleibt nie ruhig. Über 20 verschiedene Ereignisse können jederzeit eintreten, zum Beispiel:
+Internetausfall, Switch-Ausfall, Server-Crash, Stromausfall, Ausfall der Klimaanlage, Phishing-Kampagnen, Malware-Ausbruch, **Ransomware**, Brute-Force-Angriffe, Datenabfluss, fehlgeschlagene Backups, neue Mitarbeiter, die eingerichtet werden müssen, oder ein verdächtiger USB-Stick auf dem Flur.
+Ereignisse wirken sich wirklich auf das Spiel aus: Fällt die Klimaanlage aus, überhitzen die Server; fällt der Switch aus, ist eine ganze Abteilung offline und das Telefon hört nicht mehr auf zu klingeln.
+
+### Karriere
+| Rang | Neu freigeschaltet |
+|---|---|
+| Junior Helpdesk | TicketDesk, Mail, Knowledge Base, Active Directory, Asset Manager, Terminal |
+| IT Support Specialist | Server Manager, Network Monitor, Zutritt zu Serverraum und Netzwerkraum |
+| System Administrator | Backup Manager, Zutritt zum Backup-Raum |
+| Security Analyst | Security Center, Zutritt zum SOC |
+| Senior Security Engineer | Fortgeschrittene Sicherheits-Upgrades (EDR, SIEM) |
+| Head of IT | Zusätzliches Personal einstellen |
+
+Für gelöste Tickets bekommst du XP und Geld. Mit jedem Aufstieg steigt das Gehalt.
+
+### Upgrades
+Mit deinem Geld kaufst du Upgrades, die dir den Alltag erleichtern, zum Beispiel:
+Zweiter Monitor, E-Scooter für die Flure, Remote-Support-Suite, Self-Service-Passwortportal, Spamfilter Pro, Monitoring Pro, SIEM-Korrelation, EDR Endpoint Protection, USV-Erweiterung, redundante Klimaanlage, Backup-Speichererweiterung, Ersatzteil-Abo oder ein eigener Junior-Admin.
+
+### Der Arbeitstag
+- Arbeitszeit ist von **8 bis 17 Uhr**. Feierabend machst du am Ausgang; spätestens um 20 Uhr ist Schluss.
+- Am Ende jedes Tages gibt es einen **Tagesbericht** mit Note, gelösten Tickets, Gehalt und Bonus.
+- Kaffee macht dich kurzzeitig schneller. Ersatzteile holst du aus dem Hardwarelager und trägst sie im Inventar zum Einsatzort.
+
+### Spielmodi
+- **Karriere:** Vom Junior Helpdesk zum Head of IT.
+- **Sandbox:** Alle Räume, Programme und Upgrades sind von Anfang an freigeschaltet.
+
+### Speichern
+Drei Speicherplätze plus ein automatischer Spielstand jeden Morgen.
+
+---
+
+## Steuerung
+
+Alle Tasten lassen sich in den Einstellungen ändern.
 
 | Taste | Aktion |
 |---|---|
@@ -28,82 +99,23 @@ Die Auflösung ist 1920×1080 und skaliert (`canvas_items`/`expand`). Die UI-Ska
 | I | Inventar |
 | J | TicketDesk (mobil) |
 
-## Spielablauf
+In den Einstellungen findest du außerdem Lautstärke für Musik und Effekte, Vollbild, UI-Skalierung und die Spielgeschwindigkeit.
 
-- **Tickets** kommen über das Self-Service-Portal, per Telefon (dein Schreibtisch klingelt), per E-Mail, über Monitoring-Alarme und als Besucher am Helpdesk.
-- Kein Ticket lässt sich mit einem Klick lösen. Der Ablauf ist immer **Diagnose → Ursache → Lösung → Abschluss**:
-  - Diagnosen laufen aus der Ferne, **vor Ort** am Gerät oder per **Befragung** des Mitarbeiters.
-  - Lösungen erfolgen per Fernwartung, vor Ort mit Ersatzteilen aus dem **Hardwarelager** oder **im System**. Bei Systemlösungen wird das Ergebnis gegen die Simulation geprüft, z. B. ein Konto im Active Directory entsperren oder einen Dienst im Server Manager neu starten.
-  - Falsche Lösungen und falsch dokumentierte Ursachen senken die Qualität, damit auch XP, Geld und die Zufriedenheit der Mitarbeiter.
-- **Virtuelles Betriebssystem** am eigenen PC: TicketDesk, Mail Client, Active Directory, Knowledge Base, Asset Manager, Terminal, Server Manager, Network Monitor, Backup Manager und Security Center. Es gibt Fenster-Manager, Taskleiste, Startmenü, Tray-Status und Benachrichtigungen.
-- **Karriere:** Junior Helpdesk → IT Support Specialist → System Administrator → Security Analyst → Senior Security Engineer → Head of IT. Mit jeder Stufe werden Räume (Serverraum, Netzwerkraum, Backup-Raum, SOC) und Programme freigeschaltet und das Gehalt steigt.
-- **Ereignisse:** Internetausfall, Switch-Ausfall, Server-Crash, Stromausfall, Klimaausfall, Phishing-Kampagnen, Malware, Ransomware, Brute-Force, Datenabfluss, Backup-Fehler, neue Mitarbeiter, gefundene USB-Sticks und mehr. Jedes Ereignis wirkt sich tatsächlich auf die Simulation aus.
-- **Tageszyklus:** Arbeitszeit 8–17 Uhr mit SLA-Uhr. Den Feierabend beendest du am Ausgang, um 20 Uhr erzwingt das Spiel das Tagesende. Danach folgt der Tagesbericht mit Note, Gehalt und Bonus.
-- **Speichern:** drei manuelle Slots plus ein Autosave jeden Morgen.
-- **Sandbox-Modus:** Alle Räume, Programme und Upgrades sind freigeschaltet.
+---
 
-## Architektur
+## Spielen
 
-```
-project.godot            Autoloads, Anzeige, Rendering
-assets/                  generierte Pixel-Art, Audio, Fonts (OFL)
-data/                    JSON-Daten: Layout, Tickets (45 Vorlagen), Mitarbeiter, Mails, Events, KB
-resources/               .tres-Ressourcen: Items, Server, Karrierestufen, Upgrades
-scenes/main/             main_menu.tscn, game.tscn
-scripts/
-  systems/               Autoload-Manager (Simulation, ohne UI)
-  data/                  Resource-Klassen, DataLoader, KB
-  tickets/               Ticket-Klasse, TicketWorld (Setup / Checks / Effekte)
-  world/                 World (baut die Map aus dem Layout), Tileset, A*-Grid, Sprite-Frames
-  interactables/         WorldObject-Basisklasse + alle interaktiven Objekte
-  player/, npc/          Spieler, Mitarbeiter-NPCs (Tagesablauf, Pathfinding)
-  ui/                    Theme, UI-Factory, HUD, Modal-System, Panels
-  computers/             virtuelles OS (Desktop, Fenster, Apps)
-tools/                   Python-Generatoren für Assets / Daten, Skript-Compile-Check
-tests/                   automatisierter Smoketest, Screenshot-Tool
-```
+1. **Godot 4.3** (Standard-Version, nicht .NET) von godotengine.org herunterladen.
+2. Godot starten, auf **Importieren** klicken und die Datei `project.godot` im Hauptordner dieses Repositorys auswählen.
+3. **Importieren & Bearbeiten**, danach mit **F5** starten.
 
-### Prinzipien
+Infos zu Aufbau, Erweiterung und Tests stehen in der [Entwickler-Dokumentation](docs/DEVELOPMENT.md).
 
-- **Simulation und UI sind getrennt.** Die Manager in `scripts/systems/` halten den gesamten Zustand und melden Änderungen über Signale. UI und Weltobjekte lesen nur und rufen Aktionen auf. Aktionen geben `""` bei Erfolg zurück, sonst eine Fehlermeldung.
-- **Einheitliche Manager-Schnittstelle:** `reset_state()`, `to_dict()` / `from_dict()`, optional `on_minute()`, `on_hour()`, `on_day_start(day)` und `on_day_end(day)`. Den Takt gibt zentral der `GameManager` vor, damit die Reihenfolge deterministisch ist.
-- **Datengetrieben:** Ticketvorlagen, Events, Mails, Mitarbeiter, Layout und KB liegen als JSON in `data/`, Items, Server, Karrierestufen und Upgrades als Resources.
-
-### Erweitern
-
-- **Neues Ticket:** Eintrag in `tools/build_tickets.py` anlegen (oder direkt in `data/tickets/ticket_templates.json`). Felder sind `diagnostics`, `causes` und `solutions`. Für Systemlösungen gibt es einen `check`-Typ aus `TicketWorld.eval_check`, für Welteffekte ein `setup`.
-- **Neues interaktives Objekt:** von `WorldObject` ableiten, `is_interactive`, `get_prompt` und `interact` überschreiben, dann in `OfficeObjects.TYPES` registrieren und im Layout platzieren (`tools/build_world.py`).
-- **Neue OS-App:** von `OSApp` ableiten (`build()` / `refresh()`) und in `AppRegistry.APPS` eintragen. Optional in einer Karrierestufe freischalten (`resources/career/*.tres`).
-- **Neues Event:** Eintrag in `data/events/events.json`. Die Effekttypen werden in `EventManager._apply` umgesetzt.
-
-### Asset- und Daten-Pipeline
-
-Pixel-Art, Sounds und Musik werden prozedural erzeugt, damit es keine externen Assets mit Lizenzfragen gibt. Benötigt werden Python 3 mit Pillow und NumPy:
-
-```bash
-python3 tools/generate_assets.py
-python3 tools/build_world.py
-python3 tools/build_resources.py
-python3 tools/build_tickets.py
-python3 tools/build_kb.py
-```
-
-Die Schriftarten Pixelify Sans und VT323 stehen unter der SIL Open Font License (siehe `assets/fonts/`).
-
-## Tests
-
-```bash
-# alle Skripte kompilieren
-godot --headless --path . res://tools/check_scripts.tscn
-# Laufzeit-Smoketest: Welt, alle Apps/Panels, Ticket-Workflows, alle Events, Speichern/Laden, Tageswechsel
-godot --headless --path . res://tests/smoke_test.tscn
-# Screenshots wichtiger Ansichten (benötigt ein Display bzw. xvfb-run), Ausgabe nach user://shots
-godot --path . res://tests/screenshot_test.tscn
-```
-
-Der Exit-Code ist 0, wenn alle Checks bestehen.
+---
 
 ## Credits
 
 - Lukas
 - Antonio Jakovljevic
+
+Pixel-Art, Sounds und Musik wurden für das Spiel selbst erzeugt. Schrift: Comic Sans MS, falls installiert, sonst Comic Neue; VT323 für die Pixel-Anzeigen (beide SIL Open Font License).

@@ -1,5 +1,7 @@
 # IT SUPPORT: SYSTEM DOWN
 
+Dieses Game ist ein Projekt von HTL-Rennweg-Schülern!
+
 Ein 2D-Top-Down-Pixel-Art-Simulator für IT-Helpdesk und Cybersecurity, gebaut mit **Godot 4.3 / GDScript**.
 Du beginnst als Junior Helpdesk bei der (fiktiven) *Nordwind Logistik GmbH* und arbeitest dich bis zum Head of IT hoch:
 Tickets bearbeiten, Server am Laufen halten, Netzwerkausfälle beheben, Phishing erkennen und Sicherheitsvorfälle eindämmen.
@@ -100,3 +102,8 @@ godot --path . res://tests/screenshot_test.tscn
 ```
 
 Der Exit-Code ist 0, wenn alle Checks bestehen.
+
+## Credits
+
+- Lukas
+- Antonio Jakovljevic
